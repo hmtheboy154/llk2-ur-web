@@ -1,0 +1,1353 @@
+/* ==========================================================================
+   CHEN PROGRAM STUDY (CPS) Authentic Early-2000s HiNet Aesthetic
+   Modern CSS3 implementation for KAWAI連連看2 — Unofficial Remastered
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --cps-white: #ffffff;
+  --cps-black: #000000;
+  --cps-on-accent: #ffffff;
+  --cps-blue: #0000ff;
+  --cps-banner-blue: #0000ff;
+  --cps-azure: #0080ff;
+  --cps-azure-bar: #0080ff;
+  --cps-red: #ff0000;
+  --cps-red-bar: #ff0000;
+  --cps-magenta: #ff00ff;
+  --cps-cyan-vivid: #00ffff;
+  --cps-cyan-vivid-border: #00cccc;
+  --cps-cyan-light: #bbffff;
+  --cps-cyan-alt: #88ffff;
+  --cps-cyan-soft: #e0ffff;
+  --cps-purple: #8000ff;
+  --cps-plum: #800080;
+  --cps-gray-hr: #808080;
+  --cps-hr-top: #999999;
+  --cps-hr-bottom: #e6e6e6;
+  --cps-table-black-border: #000000;
+  --cps-shot-border: #cccccc;
+  --cps-caption: #333333;
+  --cps-footer: #555555;
+  --cps-footer-border: #cccccc;
+  --cps-code-bg: #f4faff;
+  --cps-code-border: #99ccff;
+  --cps-code-text: #000044;
+  --cps-status-bg: #f0faff;
+  --cps-status-text: #004488;
+  --cps-counter-border: #000000;
+
+  --cps-top-h: 70px;
+  --cps-left-w: 138px;
+  --cps-content-w: 600px;
+
+  --font-tw: "PMingLiU", "新細明體", "MingLiU", "Noto Serif TC", "Songti TC", Arial, sans-serif;
+  --font-cn: "SimSun", "宋体", "NSimSun", "Noto Serif SC", "Songti SC", Arial, sans-serif;
+  --font-en: "PMingLiU", "新細明體", "Times New Roman", Arial, sans-serif;
+  --font-vi: "Times New Roman", "Noto Serif", Arial, sans-serif;
+  --font-mono: "Courier New", Consolas, "Liberation Mono", monospace;
+}
+
+/* Retro CPS Dark Mode (preserves exact early-2000s hue palette on deep slate) */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cps-white: #12151c;
+  --cps-black: #e4e8f0;
+  --cps-on-accent: #ffffff;
+  --cps-blue: #66b2ff;
+  --cps-banner-blue: #1648c4;
+  --cps-azure: #2b8cff;
+  --cps-azure-bar: #1562b8;
+  --cps-red: #ff6464;
+  --cps-red-bar: #b81d1d;
+  --cps-magenta: #ff7aff;
+  --cps-cyan-vivid: #0f3844;
+  --cps-cyan-vivid-border: #24a8be;
+  --cps-cyan-light: #162936;
+  --cps-cyan-alt: #12212c;
+  --cps-cyan-soft: #142632;
+  --cps-purple: #c48cff;
+  --cps-plum: #d48cd4;
+  --cps-gray-hr: #4a5568;
+  --cps-hr-top: #3c4658;
+  --cps-hr-bottom: #1e2430;
+  --cps-table-black-border: #4a5870;
+  --cps-shot-border: #3a4659;
+  --cps-caption: #a7b2c4;
+  --cps-footer: #8c98ad;
+  --cps-footer-border: #2f3848;
+  --cps-code-bg: #0c1420;
+  --cps-code-border: #2a5d96;
+  --cps-code-text: #cfe6ff;
+  --cps-status-bg: #0f2033;
+  --cps-status-text: #8cc8ff;
+  --cps-counter-border: #3b4a62;
+}
+
+html[data-theme="dark"] .cps-logo-img {
+  filter: brightness(1.18) drop-shadow(0 0 1px rgba(255, 255, 255, 0.72)) drop-shadow(0 0 3px rgba(130, 195, 255, 0.35));
+}
+
+html[data-theme="dark"] .cps-gif {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.35));
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--cps-white);
+  color: var(--cps-black);
+  font-family: var(--font-tw);
+  font-size: 11pt;
+  line-height: 1.38;
+  -webkit-text-size-adjust: 100%;
+}
+
+html[lang="zh-CN"] body { font-family: var(--font-cn); }
+html[lang="en"] body    { font-family: Arial, Helvetica, "PMingLiU", sans-serif; font-size: 10.5pt; line-height: 1.45; }
+html[lang="vi"] body    { font-family: Arial, Helvetica, "Noto Sans", sans-serif; font-size: 10.5pt; line-height: 1.45; }
+
+img {
+  border: 0;
+  vertical-align: middle;
+}
+
+/* Pixel-sharp retro GIFs */
+.cps-logo-img,
+.cps-counter-digits img,
+.cps-gif {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: pixelated;
+}
+
+/* ==========================================================================
+   3-Pane Frameset Shell (CSS Grid replicating main.htm)
+   ========================================================================== */
+
+.cps-shell {
+  display: grid;
+  grid-template-columns: var(--cps-left-w) minmax(0, 1fr);
+  grid-template-rows: var(--cps-top-h) minmax(calc(100vh - var(--cps-top-h)), 1fr);
+  grid-template-areas:
+    "top top"
+    "left right";
+  min-height: 100vh;
+  background-color: var(--cps-white);
+  overflow-x: clip;
+}
+
+/* TOP FRAME (logo.html: 780px left-aligned table with centered 383x50 logo -> ~206px left offset) */
+.cps-top {
+  grid-area: top;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--cps-top-h);
+  background-color: var(--cps-white);
+  display: flex;
+  align-items: center;
+  padding: 6px 8px 0 8px;
+}
+
+.cps-top-inner {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cps-logo-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cps-logo-link,
+.cps-collab-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  background: transparent !important;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.cps-collab-link:hover,
+.cps-collab-link:focus-visible,
+.cps-logo-link:hover,
+.cps-logo-link:focus-visible {
+  background: transparent !important;
+  outline: none;
+}
+
+.cps-logo-img {
+  width: 383px;
+  height: 50px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.cps-collab-x {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16pt;
+  font-weight: bold;
+  line-height: 1;
+  color: var(--cps-blue);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.cps-collab-img {
+  height: 46px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.cps-collab-dark {
+  display: none;
+}
+
+html[data-theme="dark"] .cps-collab-light {
+  display: none;
+}
+
+html[data-theme="dark"] .cps-collab-dark {
+  display: block;
+}
+
+/* Mobile Menu Button (hidden on desktop) */
+.cps-menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 10pt;
+  font-weight: bold;
+  color: var(--cps-blue);
+  background: var(--cps-white);
+  border: 2px solid var(--cps-azure);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cps-menu-toggle:hover,
+.cps-menu-toggle:focus-visible {
+  background-color: var(--cps-banner-blue);
+  color: var(--cps-on-accent);
+}
+
+/* LEFT FRAME (function.html) */
+.cps-left {
+  grid-area: left;
+  background-color: var(--cps-white);
+  padding: 4px 4px 20px 6px;
+}
+
+.cps-left-inner {
+  position: sticky;
+  top: calc(var(--cps-top-h) + 4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* LED Counter */
+.cps-counter-wrap {
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.cps-counter-label {
+  margin-bottom: 3px;
+  font-size: 9pt;
+  line-height: 1.2;
+  color: var(--cps-blue);
+  font-family: Arial, "PMingLiU", sans-serif;
+}
+
+.cps-counter-digits {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+  line-height: 0;
+  font-size: 0;
+  border: 1px solid var(--cps-counter-border);
+}
+
+.cps-counter-digits img {
+  display: block;
+  width: 15px;
+  height: 20px;
+}
+
+.cps-counter-meta {
+  margin-top: 3px;
+  font-size: 9pt;
+  line-height: 1.25;
+  color: var(--cps-blue);
+  font-family: Arial, "PMingLiU", sans-serif;
+}
+
+/* Classic Flat Double-Line Azure Navigation Box
+   Exact match to <table width="100" cellpadding="4" border="5" bordercolor="#0080FF">:
+   5px solid #0080FF outer + 2px white cellspacing gap + 1px solid #0080FF inner */
+.cps-nav-box {
+  width: 118px;
+  border: 5px solid var(--cps-azure);
+  padding: 2px;
+  background-color: var(--cps-white);
+  text-align: center;
+}
+
+.cps-nav-inner {
+  border: 1px solid var(--cps-azure);
+  padding: 4px 2px;
+  background-color: var(--cps-white);
+}
+
+/* Language Switcher & Version Tag below Nav Menu */
+.cps-sidebar-footer {
+  margin-top: 10px;
+  width: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.cps-lang-bar {
+  width: 100%;
+  border: 1px solid var(--cps-azure);
+  padding: 2px;
+  background: var(--cps-white);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cps-lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1px solid var(--cps-azure);
+  padding: 2px 3px;
+  line-height: 1.2;
+}
+
+.cps-lang-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--cps-blue);
+  font-family: inherit;
+  font-size: 9.5pt;
+  padding: 1px 4px;
+  cursor: pointer;
+  line-height: 1.2;
+  flex: 1 1 0;
+}
+
+.cps-lang-btn:hover,
+.cps-lang-btn:focus-visible {
+  background-color: var(--cps-banner-blue);
+  color: var(--cps-on-accent);
+  outline: none;
+}
+
+.cps-lang-btn.is-active {
+  background-color: var(--cps-banner-blue);
+  color: var(--cps-on-accent);
+  font-weight: bold;
+}
+
+.cps-lang-sep {
+  color: var(--cps-azure);
+  font-size: 8.5pt;
+  user-select: none;
+}
+
+.cps-sidebar-ver {
+  font-size: 9pt;
+  color: var(--cps-blue);
+  line-height: 1.2;
+  font-family: Arial, "PMingLiU", sans-serif;
+}
+
+.cps-sidebar-ver a {
+  color: var(--cps-red);
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0 3px;
+}
+
+.cps-sidebar-ver a:hover {
+  color: var(--cps-on-accent);
+  background-color: var(--cps-red-bar);
+}
+
+.cps-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cps-nav-list li {
+  margin: 0;
+  padding: 0;
+  line-height: 1.48;
+}
+
+.cps-nav-link {
+  display: block;
+  font-size: 11.5pt;
+  color: var(--cps-blue);
+  text-decoration: none;
+  padding: 1px 2px;
+  white-space: nowrap;
+}
+
+html[lang="en"] .cps-nav-link,
+html[lang="vi"] .cps-nav-link {
+  font-size: 10.5pt;
+}
+
+.cps-nav-link:visited {
+  color: var(--cps-blue);
+}
+
+.cps-nav-link:hover,
+.cps-nav-link:focus-visible,
+.cps-nav-link[aria-current="page"] {
+  color: var(--cps-on-accent);
+  background-color: var(--cps-banner-blue);
+  outline: none;
+}
+
+.cps-nav-link[aria-current="page"] {
+  font-weight: bold;
+}
+
+/* RIGHT FRAME (Main Content Area) */
+.cps-right {
+  grid-area: right;
+  background-color: var(--cps-white);
+  padding: 8px 16px 40px 12px;
+  min-width: 0;
+  outline: none;
+}
+
+.cps-view-root {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Authentic CPS Link Hover-Invert Themes (per original page stylesheets)
+   ========================================================================== */
+
+/* News & Blue-link pages */
+.theme-blue-links a {
+  color: var(--cps-blue);
+  text-decoration: none;
+  padding: 0 2px;
+}
+.theme-blue-links a:visited {
+  color: var(--cps-blue);
+}
+.theme-blue-links a:hover,
+.theme-blue-links a:focus-visible {
+  color: var(--cps-on-accent);
+  background-color: var(--cps-banner-blue);
+  text-decoration: none;
+}
+
+/* Showcase (d4s.htm), About (personal.htm), History (history.htm), Articles (article01.htm), Links */
+.theme-red-links a {
+  color: var(--cps-red);
+  text-decoration: none;
+  padding: 0 3px;
+}
+.theme-red-links a:visited {
+  color: var(--cps-red);
+}
+.theme-red-links a:hover,
+.theme-red-links a:focus-visible {
+  color: var(--cps-on-accent);
+  background-color: var(--cps-red-bar);
+  text-decoration: none;
+}
+
+/* Catalogs (menu_pc.htm, menu_ppc.htm), FAQ (faq.htm), Article Index (article.htm) */
+.theme-magenta-links a {
+  color: var(--cps-magenta);
+  text-decoration: none;
+  padding: 0 3px;
+}
+.theme-magenta-links a:visited {
+  color: var(--cps-magenta);
+}
+.theme-magenta-links a:hover,
+.theme-magenta-links a:focus-visible {
+  color: var(--cps-on-accent);
+  background-color: #c400c4;
+  text-decoration: none;
+}
+
+/* Exception: classic underlined blue link inside news bullets */
+.cps-news-ul a {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   CPS Content Containers & Page Headers
+   ========================================================================== */
+
+/* Centered 600px table container (used by d4s, personal, menu_*, faq, history, article, link) */
+.cps-page-600 {
+  width: 100%;
+  max-width: var(--cps-content-w);
+  margin: 0 auto;
+}
+
+/* Left-aligned 95% container (used by news.htm) */
+.cps-page-news {
+  width: 95%;
+  max-width: 780px;
+  margin: 0;
+}
+
+/* Classic ◎ Title ◎ heading (16pt bold #0000FF) */
+.cps-page-header {
+  text-align: center;
+  margin: 4px 0 10px 0;
+}
+
+.cps-title-main {
+  margin: 0 0 4px 0;
+  font-size: 16pt;
+  font-weight: bold;
+  color: var(--cps-blue);
+  line-height: 1.3;
+}
+
+.cps-version-line {
+  margin: 0 0 8px 0;
+  font-size: 11pt;
+  color: var(--cps-black);
+}
+
+.cps-quick-links {
+  margin: 4px 0 8px 0;
+  font-size: 10.5pt;
+}
+
+/* Classic horizontal rule */
+.cps-hr {
+  border: 0;
+  border-top: 1px solid var(--cps-hr-top);
+  border-bottom: 1px solid var(--cps-hr-bottom);
+  height: 2px;
+  margin: 10px 0;
+}
+
+.cps-hr-95 {
+  width: 95%;
+  margin-left: 0;
+}
+
+/* ==========================================================================
+   Template 1: News (news.htm)
+   ========================================================================== */
+
+.cps-news-heading {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  font-size: 14pt;
+  font-weight: bold;
+  color: var(--cps-blue);
+  margin: 0 0 4px 0;
+}
+
+.cps-news-entry {
+  padding: 6px 4px;
+}
+
+.cps-news-date {
+  font-weight: bold;
+  color: var(--cps-blue);
+  margin: 0 0 4px 0;
+}
+
+.cps-news-ul {
+  margin: 4px 0 10px 0;
+  padding-left: 24px;
+}
+
+.cps-news-ul li {
+  margin-bottom: 4px;
+}
+
+.cps-news-highlight {
+  color: var(--cps-red);
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   Template 2: Game Showcase (d4s.htm + kawai2005.htm)
+   ========================================================================== */
+
+.cps-section-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 6px 0;
+  color: var(--cps-blue);
+  font-size: 11pt;
+}
+
+.cps-section-bar-red {
+  color: var(--cps-red);
+  font-weight: bold;
+}
+
+.cps-shot-wrap {
+  text-align: center;
+  margin: 6px 0 10px 0;
+}
+
+.cps-shot-btn {
+  display: inline-block;
+  padding: 0;
+  border: 1px solid var(--cps-shot-border);
+  background: transparent;
+  cursor: zoom-in;
+  max-width: 100%;
+  transition: border-color 0.12s ease;
+}
+
+.cps-shot-btn:hover,
+.cps-shot-btn:focus-visible {
+  border-color: var(--cps-blue);
+  outline: 2px solid var(--cps-azure);
+  outline-offset: 1px;
+}
+
+.cps-shot-img {
+  display: block;
+  width: 480px;
+  max-width: 100%;
+  height: auto;
+}
+
+.cps-shot-caption {
+  margin-top: 4px;
+  font-size: 9.5pt;
+  color: var(--cps-caption);
+  line-height: 1.45;
+}
+
+.cps-shot-zoom {
+  font-size: 9pt;
+  opacity: 0.9;
+}
+
+.cps-ost-block p {
+  margin: 0 0 6px 0;
+}
+
+.cps-ost-block p:last-child {
+  margin-bottom: 0;
+}
+
+.cps-ost-block .cps-list {
+  margin: 4px 0 8px 0;
+}
+
+.cps-shot-thumb-btn {
+  display: inline-block;
+  padding: 0;
+  border: 1px solid var(--cps-azure);
+  background: #000000;
+  cursor: zoom-in;
+  margin-top: 4px;
+}
+
+.cps-shot-thumb-btn:hover {
+  border-color: var(--cps-red);
+}
+
+.cps-shot-thumb {
+  display: block;
+  width: 132px;
+  height: auto;
+}
+
+/* Vivid Cyan Notice Box (exact kawai2005.htm BGCOLOR=#00ffff) */
+.cps-cyan-notice {
+  background-color: var(--cps-cyan-vivid);
+  padding: 8px 10px;
+  margin: 6px 0 12px 0;
+  color: var(--cps-black);
+  border: 1px solid var(--cps-cyan-vivid-border);
+}
+
+.cps-cyan-notice p {
+  margin: 0 0 8px 0;
+}
+
+.cps-cyan-notice p:last-child {
+  margin-bottom: 0;
+}
+
+.cps-warn-red {
+  color: var(--cps-red);
+  font-weight: bold;
+}
+
+/* Classic Download Row (free.gif + download.gif + ﹝...﹞) */
+.cps-dl-free-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 8px 0;
+}
+
+.cps-dl-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.cps-brackets {
+  color: var(--cps-black);
+}
+
+/* ==========================================================================
+   Template 3: Azure Info Box (personal.htm — BORDER="1" BORDERCOLOR="#0080FF")
+   Uses border-collapse: separate + 2px spacing so a thin outer #0080FF line
+   wraps cleanly around every azure strip and white body cell.
+   ========================================================================== */
+
+.cps-box-azure {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2px;
+  border: 1px solid var(--cps-azure);
+  background-color: var(--cps-white);
+  margin-bottom: 14px;
+}
+
+.cps-box-azure th {
+  background-color: var(--cps-azure-bar);
+  color: var(--cps-on-accent);
+  font-size: 12pt;
+  font-weight: normal;
+  text-align: left;
+  padding: 4px 6px;
+  border: 1px solid var(--cps-azure);
+}
+
+.cps-box-azure td {
+  background-color: var(--cps-white);
+  color: var(--cps-black);
+  text-align: left;
+  padding: 6px 8px;
+  border: 1px solid var(--cps-azure);
+  vertical-align: top;
+}
+
+/* ==========================================================================
+   Template 4: Red Notice Box (menu_pc.htm / faq.htm / article.htm)
+   Uses border-collapse: separate + 2px spacing so a thin outer #FF0000 line
+   wraps cleanly around both the red header bar and the white content cell.
+   ========================================================================== */
+
+.cps-box-red {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2px;
+  border: 1px solid var(--cps-red);
+  background-color: var(--cps-white);
+  margin-bottom: 14px;
+}
+
+.cps-box-red th {
+  background-color: var(--cps-red-bar);
+  color: var(--cps-on-accent);
+  font-size: 12pt;
+  font-weight: normal;
+  text-align: left;
+  padding: 4px 6px;
+  border: 1px solid var(--cps-red);
+}
+
+.cps-box-red td {
+  background-color: var(--cps-white);
+  padding: 6px 8px;
+  border: 1px solid var(--cps-red);
+}
+
+.cps-box-red ul {
+  margin: 4px 0;
+  padding-left: 22px;
+}
+
+.cps-box-red li {
+  margin-bottom: 3px;
+}
+
+/* ==========================================================================
+   Template 5: Catalog & FAQ Tables (#0000FF / #0080FF / #BBFFFF / #88FFFF)
+   ========================================================================== */
+
+.cps-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 14px;
+}
+
+.cps-table-cyan {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2px;
+  background-color: var(--cps-white);
+}
+
+.cps-table-cyan tr.row-banner th {
+  background-color: var(--cps-banner-blue);
+  color: var(--cps-on-accent);
+  font-weight: normal;
+  text-align: center;
+  padding: 4px 6px;
+  font-size: 11pt;
+}
+
+.cps-table-cyan tr.row-subhead th {
+  background-color: var(--cps-azure-bar);
+  color: var(--cps-on-accent);
+  font-weight: normal;
+  text-align: center;
+  padding: 4px 6px;
+  font-size: 11pt;
+}
+
+.cps-table-cyan td {
+  background-color: var(--cps-cyan-light);
+  padding: 5px 6px;
+  vertical-align: top;
+  font-size: 10.5pt;
+}
+
+.cps-table-cyan.is-zebra tbody tr:nth-child(even) td {
+  background-color: var(--cps-cyan-alt);
+}
+
+.cps-table-cyan td.col-center {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.cps-nowrap {
+  white-space: nowrap;
+}
+
+.cps-note-link {
+  display: block;
+  padding: 2px 4px;
+}
+
+.cps-table-cyan tr[id] {
+  scroll-margin-top: calc(var(--cps-top-h) + 12px);
+}
+
+.cps-table-cyan td.col-q {
+  color: var(--cps-blue);
+  width: 30%;
+}
+
+.cps-table-cyan td.col-a {
+  width: 70%;
+}
+
+/* ==========================================================================
+   Template 6: History & Assets & Links Tables (BORDER="1" BORDERCOLOR="#000000")
+   ========================================================================== */
+
+.cps-cell-blue {
+  color: var(--cps-blue);
+  font-weight: bold;
+}
+
+.cps-cell-red {
+  color: var(--cps-red);
+  font-weight: bold;
+}
+
+.cps-intro-azure {
+  background-color: var(--cps-azure-bar);
+  color: var(--cps-on-accent);
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+
+.cps-intro-azure p {
+  margin: 0 0 8px 0;
+}
+.cps-intro-azure p:last-child {
+  margin-bottom: 0;
+}
+
+.cps-table-black {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 2px;
+  border: 1px solid var(--cps-table-black-border);
+  background-color: var(--cps-white);
+  margin-bottom: 14px;
+}
+
+.cps-table-black th,
+.cps-table-black td {
+  border: 1px solid var(--cps-table-black-border);
+  padding: 4px 6px;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+}
+
+.cps-table-black tr.row-banner th {
+  background-color: var(--cps-banner-blue);
+  color: var(--cps-on-accent);
+  font-weight: normal;
+  text-align: center;
+}
+
+.cps-table-black tr.row-colhead th {
+  background-color: var(--cps-white);
+  color: var(--cps-blue);
+  font-weight: normal;
+  text-align: center;
+}
+
+.cps-table-black tr.row-colhead-blue th {
+  background-color: var(--cps-banner-blue);
+  color: var(--cps-on-accent);
+  font-weight: normal;
+  text-align: center;
+}
+
+.cps-table-black td.col-center {
+  text-align: center;
+}
+
+.cps-table-black td.col-left {
+  text-align: left;
+}
+
+/* ==========================================================================
+   Template 7: Long-form Technical Articles (article01.htm)
+   ========================================================================== */
+
+.cps-article-body p {
+  margin: 0 0 10px 0;
+}
+
+.cps-article-h {
+  color: var(--cps-blue);
+  font-weight: normal;
+  margin: 14px 0 4px 0;
+  font-size: 11.5pt;
+}
+
+.cps-article-q {
+  color: var(--cps-red);
+  margin: 8px 0 4px 0;
+}
+
+.cps-purple-hl {
+  color: var(--cps-purple);
+}
+
+.cps-article-footer {
+  color: var(--cps-plum);
+  font-size: 10pt;
+}
+
+.cps-back-bar {
+  margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   Retro Code Blocks, SHA-256 Pills & Copy Buttons
+   ========================================================================== */
+
+.cps-code-block {
+  background-color: var(--cps-code-bg);
+  border: 1px solid var(--cps-azure);
+  padding: 8px 10px;
+  margin: 6px 0 10px 0;
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+  line-height: 1.4;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--cps-code-text);
+}
+
+code.cps-inline-code {
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+  background-color: var(--cps-code-bg);
+  border: 1px solid var(--cps-code-border);
+  padding: 0 3px;
+  color: var(--cps-code-text);
+  word-break: break-all;
+}
+
+.cps-hash-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 3px;
+}
+
+.cps-hash-code {
+  font-family: var(--font-mono);
+  font-size: 8.5pt;
+  background: var(--cps-code-bg);
+  border: 1px solid var(--cps-code-border);
+  padding: 2px 5px;
+  word-break: break-all;
+  color: var(--cps-code-text);
+}
+
+.cps-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  font-family: inherit;
+  font-size: 9pt;
+  color: var(--cps-blue);
+  background: var(--cps-white);
+  border: 2px outset var(--cps-azure);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cps-copy-btn:hover,
+.cps-copy-btn:focus-visible {
+  background-color: var(--cps-banner-blue);
+  color: var(--cps-on-accent);
+  outline: none;
+}
+
+.cps-copy-btn:active {
+  border-style: inset;
+}
+
+/* Live GitHub Release Status Strip */
+.cps-release-status {
+  font-size: 9.5pt;
+  color: var(--cps-status-text);
+  background: var(--cps-status-bg);
+  border: 1px dashed var(--cps-azure);
+  padding: 4px 8px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cps-link-intro {
+  margin: 0 0 10px 0;
+}
+.cps-link-intro-red {
+  color: var(--cps-red);
+}
+.cps-link-intro-blue {
+  color: var(--cps-azure);
+}
+
+.cps-list {
+  margin: 4px 0 8px 0;
+  padding-left: 22px;
+}
+
+.cps-list li {
+  margin-bottom: 4px;
+}
+
+.cps-footer-note {
+  margin-top: 18px;
+  padding-top: 8px;
+  border-top: 1px solid var(--cps-footer-border);
+  text-align: center;
+  font-size: 9pt;
+  color: var(--cps-footer);
+}
+
+/* ==========================================================================
+   Screenshot Lightbox Modal
+   ========================================================================== */
+
+.cps-lightbox[hidden] {
+  display: none;
+}
+
+.cps-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.cps-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.cps-lightbox-dialog {
+  position: relative;
+  z-index: 1;
+  background: var(--cps-white);
+  border: 4px outset var(--cps-azure);
+  max-width: 95vw;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cps-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--cps-banner-blue);
+  color: var(--cps-on-accent);
+  padding: 4px 8px;
+  font-size: 10.5pt;
+}
+
+.cps-lightbox-title {
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cps-lightbox-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.cps-lb-index {
+  font-size: 9.5pt;
+  padding: 0 4px;
+}
+
+.cps-lb-btn {
+  appearance: none;
+  border: 2px outset #cccccc;
+  background: #e0e0e0;
+  color: #000000;
+  font-weight: bold;
+  font-size: 10.5pt;
+  line-height: 1;
+  padding: 2px 7px;
+  cursor: pointer;
+}
+
+.cps-lb-btn:hover {
+  background: var(--cps-white);
+}
+
+.cps-lb-close {
+  color: var(--cps-red);
+}
+
+.cps-lightbox-stage {
+  padding: 8px;
+  background: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+
+.cps-lightbox-stage img {
+  max-width: 90vw;
+  max-height: calc(90vh - 54px);
+  width: auto;
+  height: auto;
+  display: block;
+}
+
+/* Retro Toast Notification */
+.cps-toast[hidden] {
+  display: none;
+}
+
+.cps-toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 120;
+  background: var(--cps-banner-blue);
+  color: var(--cps-on-accent);
+  border: 3px solid var(--cps-azure);
+  padding: 6px 12px;
+  font-size: 10pt;
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Classic 800x600 stays 100% faithful; < 760px drawer)
+   ========================================================================== */
+
+@media (max-width: 759px) {
+  .cps-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "top"
+      "right";
+  }
+
+  .cps-top {
+    height: auto;
+    padding: 6px 8px;
+    border-bottom: 2px solid var(--cps-azure);
+  }
+
+  .cps-top-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .cps-logo-cell {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    gap: 5px;
+    overflow: hidden;
+  }
+
+  .cps-logo-link {
+    flex: 1 1 58%;
+    justify-content: flex-end;
+  }
+
+  .cps-collab-link {
+    flex: 0 1 36%;
+    padding: 0;
+  }
+
+  .cps-logo-img {
+    width: auto;
+    height: auto;
+    max-height: 28px;
+    max-width: 100%;
+  }
+
+  .cps-collab-x {
+    font-size: 11pt;
+  }
+
+  .cps-collab-img {
+    width: auto;
+    height: auto;
+    max-height: 26px;
+    max-width: 100%;
+  }
+
+  .cps-menu-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .cps-table-cyan tr[id] {
+    scroll-margin-top: 64px;
+  }
+
+  .cps-table-black {
+    table-layout: auto;
+  }
+
+  .cps-left {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 170px;
+    z-index: 50;
+    padding: 16px 8px;
+    border-right: 4px solid var(--cps-azure);
+    overflow-y: auto;
+    transform: translateX(-105%);
+    transition: transform 0.16s ease;
+  }
+
+  .cps-left.is-open {
+    transform: translateX(0);
+  }
+
+  .cps-left-inner {
+    position: static;
+  }
+
+  .cps-drawer-backdrop[hidden] {
+    display: none;
+  }
+
+  .cps-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  .cps-right {
+    padding: 10px 10px 32px 10px;
+  }
+
+  .cps-page-news {
+    width: 100%;
+  }
+
+  .cps-table-cyan td.col-q,
+  .cps-table-cyan td.col-a {
+    width: auto;
+  }
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KAWAI連連看2 — Unofficial Remastered: Modern cross-platform C++20/SDL3/Qt6 remaster of the classic 2002 KAWAI連連看2 by CHEN PROGRAM STUDY.">
+  <meta name="theme-color" content="#0080FF">
+  <title>KAWAI連連看2 — Unofficial Remastered</title>
+  <script>
+    (function(){try{var p=new URLSearchParams(location.search).get("theme"),t=p||localStorage.getItem("llk2_ur_theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(_){}})();
+  </script>
+  <link rel="stylesheet" href="css/cps.css">
+</head>
+<body>
+  <!-- Classic 3-Pane CPS Portal Shell (modern CSS Grid replacing frameset rows="70,*" cols="130,*") -->
+  <div class="cps-shell">
+
+    <!-- TOP FRAME (mimics logo.html: 70px height, logo01.gif 383x50 centered in 780px left-aligned table) -->
+    <header class="cps-top" role="banner">
+      <div class="cps-top-inner">
+        <button type="button" class="cps-menu-toggle" id="menu-toggle" aria-controls="cps-sidebar" aria-expanded="false" aria-label="Toggle menu">
+          <span aria-hidden="true">&#9776;</span>
+          <span id="menu-toggle-label">選單</span>
+        </button>
+        <div class="cps-logo-cell">
+          <a href="https://web.archive.org/web/20070615052321/http://myweb.hinet.net/home4/cps-chen/main.htm" target="_blank" rel="noopener" class="cps-logo-link" id="logo-link" title="CHEN PROGRAM STUDY (Wayback Archive)">
+            <img src="assets/img/logo01.gif" alt="CHEN PROGRAM STUDY" width="383" height="50" class="cps-logo-img">
+          </a>
+          <span class="cps-collab-x" aria-hidden="true">&times;</span>
+          <a href="https://github.com/hmtheboy154" target="_blank" rel="noopener" class="cps-collab-link" id="collab-link" title="HMTheBoy154 (GitHub)">
+            <img src="assets/img/hmtheboy154-banner-black.png" alt="HMTheBoy154" width="184" height="48" class="cps-collab-img cps-collab-light">
+            <img src="assets/img/hmtheboy154-banner-white.png" alt="HMTheBoy154" width="184" height="48" class="cps-collab-img cps-collab-dark">
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Backdrop -->
+    <div class="cps-drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+    <!-- LEFT FRAME (mimics function.html: LED counter + Since/Best 800x600 + border="5" #0080FF nav box) -->
+    <aside class="cps-left" id="cps-sidebar" aria-label="Main Navigation">
+      <div class="cps-left-inner">
+        <!-- 6-digit 15x20 classic 7-segment LED counter -->
+        <div class="cps-counter-wrap">
+          <div class="cps-counter-label" id="meta-counter-label">累計下載次數</div>
+          <div class="cps-counter-digits" id="led-counter" aria-label="Download Counter" title="Release download counter">
+            <img src="assets/img/0.gif" width="15" height="20" alt="0"><img src="assets/img/0.gif" width="15" height="20" alt="0"><img src="assets/img/1.gif" width="15" height="20" alt="1"><img src="assets/img/1.gif" width="15" height="20" alt="1"><img src="assets/img/0.gif" width="15" height="20" alt="0"><img src="assets/img/0.gif" width="15" height="20" alt="0">
+          </div>
+          <div class="cps-counter-meta">
+            <span id="meta-since">Since 2026/11</span><br>
+            <span id="meta-best">Best 800x600</span>
+          </div>
+        </div>
+
+        <!-- Classic flat double-line #0080FF Navigation Box (5px outer + 2px gap + 1px inner, matching <table border="5" bordercolor="#0080FF">) -->
+        <nav class="cps-nav-box" aria-label="Site Sections">
+          <div class="cps-nav-inner">
+            <ul class="cps-nav-list" id="nav-list">
+              <!-- Populated dynamically by js/app.js for all 10 CPS slots -->
+            </ul>
+          </div>
+        </nav>
+
+        <!-- Language Switcher, Theme Toggle & Version Tag below Menu -->
+        <div class="cps-sidebar-footer">
+          <div class="cps-lang-bar" role="group" aria-label="Language Switcher" id="lang-switcher">
+            <div class="cps-lang-row">
+              <button type="button" class="cps-lang-btn" data-lang="zh-TW">繁體</button>
+              <span class="cps-lang-sep" aria-hidden="true">|</span>
+              <button type="button" class="cps-lang-btn" data-lang="zh-CN">简体</button>
+            </div>
+            <div class="cps-lang-row">
+              <button type="button" class="cps-lang-btn" data-lang="en">EN</button>
+              <span class="cps-lang-sep" aria-hidden="true">|</span>
+              <button type="button" class="cps-lang-btn" data-lang="vi">VI</button>
+            </div>
+          </div>
+          <div class="cps-lang-bar" role="group" aria-label="Theme Switcher" id="theme-switcher">
+            <div class="cps-lang-row">
+              <button type="button" class="cps-lang-btn" data-theme-val="light" id="theme-light-btn">淺色</button>
+              <span class="cps-lang-sep" aria-hidden="true">|</span>
+              <button type="button" class="cps-lang-btn" data-theme-val="dark" id="theme-dark-btn">深色</button>
+            </div>
+          </div>
+          <div class="cps-sidebar-ver" id="top-subtitle">
+            <span>llk2-ur</span>
+            <span class="cps-top-dot" aria-hidden="true">&middot;</span>
+            <a href="#downloads" id="top-version-link">v1.1.0</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT FRAME (mimics right frame target: d4s.htm / news.htm / personal.htm / menu_*.htm / faq.htm / history.htm / article.htm / link.htm) -->
+    <main class="cps-right" id="cps-main" tabindex="-1">
+      <div id="view-root" class="cps-view-root">
+        <noscript>
+          <div class="cps-page-600">
+            <p class="cps-title-main">◎ KAWAI連連看2 — Unofficial Remastered ◎</p>
+            <p>Please enable JavaScript to browse the interactive multi-language portal, or visit the repositories directly:</p>
+            <ul>
+              <li><a href="https://github.com/hmtheboy154/llk2-re/tree/remastered">Source Code (hmtheboy154/llk2-re)</a></li>
+              <li><a href="https://github.com/hmtheboy154/llk2-ur-releases/releases">Official Releases (hmtheboy154/llk2-ur-releases)</a></li>
+            </ul>
+          </div>
+        </noscript>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Screenshot Lightbox Modal -->
+  <div class="cps-lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="cps-lightbox-backdrop" data-close-lightbox></div>
+    <div class="cps-lightbox-dialog">
+      <div class="cps-lightbox-bar">
+        <span class="cps-lightbox-title" id="lightbox-caption"></span>
+        <div class="cps-lightbox-controls">
+          <button type="button" class="cps-lb-btn" id="lb-prev" aria-label="Previous screenshot">&laquo;</button>
+          <span class="cps-lb-index" id="lb-index">1 / 1</span>
+          <button type="button" class="cps-lb-btn" id="lb-next" aria-label="Next screenshot">&raquo;</button>
+          <button type="button" class="cps-lb-btn cps-lb-close" id="lb-close" aria-label="Close">&times;</button>
+        </div>
+      </div>
+      <div class="cps-lightbox-stage">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- Retro Copy Feedback Toast -->
+  <div class="cps-toast" id="cps-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Modular Vanilla Scripts (zero build step, GitHub Pages ready) -->
+  <script src="js/releases.js"></script>
+  <script src="js/locales/zh-TW.js"></script>
+  <script src="js/locales/zh-CN.js"></script>
+  <script src="js/locales/en.js"></script>
+  <script src="js/locales/vi.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
