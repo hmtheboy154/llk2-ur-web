@@ -9,7 +9,7 @@ Static GitHub Pages website for **[KAWAI連連看2 — Unofficial Remastered](ht
 - **Exact Classic CPS Visual Clone**: Rebuilds the 3-pane `main.htm` portal (`70px` top banner featuring **CPS × HMTheBoy154**, `138px` sidebar with 6-digit 7-segment LED download counter, flat `5px`/`1px` double-line `#0080FF` navigation box, 4-language switcher, and retro Light/Dark toggle) along with classic inner page templates (`d4s.htm`, `news.htm`, `personal.htm`, `menu_pc.htm`, `menu_ppc.htm`, `menu_java.htm`, `history.htm`, `faq.htm`, and `link.htm`).
 - **Full 4-Language Support**: Automatic browser locale detection with live switching between Traditional Chinese (`zh-TW`), Simplified Chinese (`zh-CN`), English (`en`), and Vietnamese (`vi`), persisted in `localStorage`.
 - **Retro Light & Dark Mode**: Classic `#FFFFFF` CPS default plus a deep-slate Dark Mode toggle persisted in `localStorage` with automatic banner switching (`hmtheboy154-banner-black.png` / `hmtheboy154-banner-white.png`).
-- **Live GitHub Releases Integration**: Fetches the latest release metadata, download sizes, and total download count from `hmtheboy154/llk2-ur-releases`, with verified static `v1.1.0` fallback data when offline or rate-limited.
+- **Live GitHub Releases Integration**: Fetches the latest release metadata, download sizes, and total download count from `hmtheboy154/llk2-ur-releases`, with verified static `v1.2.0` fallback data when offline or rate-limited.
 - **Zero Dependencies / Zero Build Step**: Pure static HTML, CSS, and vanilla JS — deployed directly via GitHub Pages.
 
 ## Local Preview

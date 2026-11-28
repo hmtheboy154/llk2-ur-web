@@ -34,6 +34,15 @@ window.LLK2_LOCALES["vi"] = {
     heading: "Tin tức mới nhất",
     entries: [
       {
+        date: "2026/11/29",
+        highlight: "Phát hành KAWAI連連看2 — Unofficial Remastered v1.2.0! Tinh chỉnh chuẩn xác bản gốc v1.02 & Hỗ trợ OST WAV!",
+        bullets: [
+          "Rà soát chuyên sâu từng thủ tục mã máy với <code>D4s.exe (v1.02)</code>: giữ nguyên mili-giây đếm giờ khi nhấp ghép bài liên tiếp và tái hiện đúng cơ chế ngắt âm đơn kênh <code>sndPlaySoundA</code> của Win32.",
+          "Bổ sung phát nhạc nền OST lossless định dạng <code>.wav</code> (<code>dr_wav</code>) bên cạnh <code>.flac</code> và <code>.mp3</code> trong thư mục <code>assets/ost/</code>.",
+          "Hoàn thiện đồng bộ giao diện: sửa tên quy tắc màn 7 thành <strong>Gom trái/phải</strong>, bổ sung phím tắt <code>F2</code> tạo ván mới trên <code>llk2-qt</code> và để trống các dòng chưa có điểm giống hệt <code>Form_Table</code> gốc. Tải ngay tại mục <a href=\"#downloads\">Tải xuống</a>."
+        ]
+      },
+      {
         date: "2026/11/27",
         highlight: "Phát hành KAWAI連連看2 — Unofficial Remastered v1.1.0! Hỗ trợ đầy đủ Bàn phím & Tay cầm!",
         bullets: [
@@ -94,7 +103,7 @@ window.LLK2_LOCALES["vi"] = {
       src: "assets/screenshots/qt_rules_en.png",
       caption: "Cửa sổ Luật chơi đa ngôn ngữ (giữ nguyên hình minh họa đường nối cổ điển kèm chữ Việt hóa / Anh hóa)"
     },
-    rulesText: "Giữ trọn lối chơi kinh điển của KAWAI連連看2 (KAWAI Liên Liên Khán 2), hay thường quen gọi là Pikachu cổ điển: nối hai quân bài giống nhau (bao gồm nhóm 4 ô Hoa và 4 ô Mùa) trên bàn 16×9 (144 quân) bằng đường nối tối đa 2 góc ngoặt. Chinh phục liên tiếp 7 màn chơi (Cố định, Dồn lên, Dồn xuống, Dồn trái, Dồn phải, Tách trái/phải, Gom trên/dưới), hoặc mở Chế độ Vô tận để luyện tập vòng lặp tùy chọn màn với Không giới hạn thời gian và Đảo bài vô hạn!",
+    rulesText: "Giữ trọn lối chơi kinh điển của KAWAI連連看2 (KAWAI Liên Liên Khán 2), hay thường quen gọi là Pikachu cổ điển: nối hai quân bài giống nhau (bao gồm nhóm 4 ô Hoa và 4 ô Mùa) trên bàn 16×9 (144 quân) bằng đường nối tối đa 2 góc ngoặt. Chinh phục liên tiếp 7 màn chơi (Cố định, Dồn lên, Dồn xuống, Dồn trái, Dồn phải, Tách trái/phải, Gom trái/phải), hoặc mở Chế độ Vô tận để luyện tập vòng lặp tùy chọn màn với Không giới hạn thời gian và Đảo bài vô hạn!",
     sysReqSection: "Yêu cầu hệ thống & Điều khiển",
     sysReqItems: [
       "<strong>Hệ điều hành hỗ trợ</strong>: Linux (x86_64 &amp; aarch64 AppImage, glibc 2.35+) và Windows 10/11 (64-bit x64 &amp; ARM64 giải nén chạy ngay).",
@@ -110,6 +119,7 @@ window.LLK2_LOCALES["vi"] = {
     ],
     changelogPrefix: "Phiên bản mới nhất ",
     changelogItems: [
+      "<strong>v1.2.0 (2026.11.29)</strong> Hỗ trợ phát nhạc OST .wav lossless, chuẩn hóa bộ đếm giờ khi nhấp nhanh &amp; ngắt hiệu ứng âm thanh đơn kênh chuẩn v1.02, sửa tên màn 7 (Gom trái/phải), thêm phím F2 trên llk2-qt và để trống dòng bảng điểm chưa có kỷ lục.",
       "<strong>v1.1.0 (2026.11.27)</strong> Bổ sung điều khiển Bàn phím &amp; Tay cầm SDL3/SDL2 trên cả 3 giao diện, con trỏ tự bỏ qua ô trống, rung phản hồi tùy chỉnh (bật mặc định), hiển thị tên tay cầm ở F12 và sửa lỗi tiêu điểm bàn phím trên llk2-bui.",
       "<strong>v1.0.0 (2026.11.26)</strong> Phát hành 4 gói 64-bit đa nền tảng đầu tiên: chuẩn 100% lối chơi v1.02, thêm Chế độ Vô tận, phóng to 1×–3× &amp; Toàn màn hình không viền, 3 bộ phát nhạc, 4 ngôn ngữ, tương thích d4s.hst và trình khởi chạy Xưởng Mod."
     ],
@@ -302,6 +312,16 @@ window.LLK2_LOCALES["vi"] = {
     tableBanner: "【 Dòng thời gian phát triển & Các cột mốc 】",
     cols: ["Phiên bản / Dự án", "Thời gian", "Tóm tắt & Thay đổi"],
     rows: [
+      {
+        name: "llk2-ur v1.2.0<br>(Remastered)",
+        date: "11/2026",
+        desc: "Tinh chỉnh độ chính xác lối chơi & âm thanh chuẩn v1.02, hỗ trợ nhạc OST WAV lossless và đồng bộ giao diện.",
+        bullets: [
+          "Bổ sung phát trực tiếp nhạc nền OST .wav qua dr_wav bên cạnh .flac và .mp3.",
+          "Giữ chính xác mili-giây đếm giờ khi nhấp ghép bài nhanh và khớp cơ chế ngắt SFX WAV đơn kênh sndPlaySoundA của Win32.",
+          "Sửa nhãn màn 7 thành Gom trái/phải ở cả 4 ngôn ngữ, gán phím F2 tạo ván mới trên llk2-qt và để trống dòng điểm cao chưa có kỷ lục giống Form_Table."
+        ]
+      },
       {
         name: "llk2-ur v1.1.0<br>(Remastered)",
         date: "11/2026",

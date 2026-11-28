@@ -34,6 +34,15 @@ window.LLK2_LOCALES["zh-TW"] = {
     heading: "最新訊息",
     entries: [
       {
+        date: "2026/11/29",
+        highlight: "KAWAI連連看2 — Unofficial Remastered v1.2.0 正式發布！原版 v1.02 精準度深度校準與 WAV 原聲帶支援！",
+        bullets: [
+          "針對原版 <code>D4s.exe (v1.02)</code> 反組譯流程進行深度校準：保留快速連點消除時的毫秒級計時累積，並重現 Win32 <code>sndPlaySoundA</code> 單聲道音效即時切斷手感。",
+          "無損 OST 音樂後端除 <code>.flac</code> 與 <code>.mp3</code> 外，正式新增原生 <code>.wav</code> 串流播放支援（<code>dr_wav</code>）。",
+          "細節一致性完善：修正第 7 關移動說明為<strong>「左右集中」</strong>、於 <code>llk2-qt</code> 補齊 <code>F2</code> 開新局快捷鍵，並讓排行榜空白欄位完全比照原版 <code>Form_Table</code> 留白顯示。歡迎至 <a href=\"#downloads\">檔案下載</a> 取得更新。"
+        ]
+      },
+      {
         date: "2026/11/27",
         highlight: "KAWAI連連看2 — Unofficial Remastered v1.1.0 正式發布！全面加入鍵盤與遊戲手把支援！",
         bullets: [
@@ -94,7 +103,7 @@ window.LLK2_LOCALES["zh-TW"] = {
       src: "assets/screenshots/qt_rules_en.png",
       caption: "多語系遊戲規則視窗（保留原版連線示意圖，並為英文與越南文提供完整本地化文字）"
     },
-    rulesText: "玩法完全承襲 CHEN PROGRAM STUDY 的經典《KAWAI連連看2》：在 16×9（144 張）盤面中點選兩張相同圖案（含四花、四季組），只要連線路徑不超過 2 個直角轉折即可消除得分。連續闖過 7 大關卡（固定、上移、下移、左移、右移、左右分離、上下集中），或開啟全新「無盡模式」自由挑選關卡循環練習、自訂無限時間與無限重排！",
+    rulesText: "玩法完全承襲 CHEN PROGRAM STUDY 的經典《KAWAI連連看2》：在 16×9（144 張）盤面中點選兩張相同圖案（含四花、四季組），只要連線路徑不超過 2 個直角轉折即可消除得分。連續闖過 7 大關卡（固定、上移、下移、左移、右移、左右分離、左右集中），或開啟全新「無盡模式」自由挑選關卡循環練習、自訂無限時間與無限重排！",
     sysReqSection: "系統需求與操作支援",
     sysReqItems: [
       "<strong>支援平台</strong>：Linux（x86_64／aarch64 AppImage，glibc 2.35+）、Windows 10/11（64 位元 x64／ARM64 免安裝壓縮包）。",
@@ -110,6 +119,7 @@ window.LLK2_LOCALES["zh-TW"] = {
     ],
     changelogPrefix: "最新版本 ",
     changelogItems: [
+      "<strong>v1.2.0 (2026.11.29)</strong> 新增無損 .wav OST 原聲帶串流播放，校準原版 v1.02 快速連點計時精準度與單聲道 WAV 音效切斷行為，修正第 7 關「左右集中」說明、補齊 llk2-qt 之 F2 開新局快捷鍵並統一空白排行榜顯示。",
       "<strong>v1.1.0 (2026.11.27)</strong> 新增全前端鍵盤與 SDL3／SDL2 遊戲手把支援、空格自動跳過游標、可切換觸覺震動（預設開啟）、F12 監視器控制器顯示，並修正 llk2-bui 滑鼠點擊後鍵盤焦點問題。",
       "<strong>v1.0.0 (2026.11.26)</strong> 首次發布 4 平台 64 位元跨平台發行版：完整還原原版 v1.02 玩法與物理、加入無盡模式、1×～3×／自由縮放與無邊框全螢幕、三大音樂後端、四國語言、傳統 d4s.hst 匯入匯出與 llk2-launcher 模組工作室。"
     ],
@@ -302,6 +312,16 @@ window.LLK2_LOCALES["zh-TW"] = {
     tableBanner: "【 歷年來的版本演進與開發紀錄 】",
     cols: ["版本 / 作品", "時間", "概述及改版說明"],
     rows: [
+      {
+        name: "llk2-ur v1.2.0<br>（Remastered）",
+        date: "2026年11月",
+        desc: "原版 v1.02 手感與音效精準度深度校準、新增 WAV 無損 OST 串流與介面細節完善。",
+        bullets: [
+          "新增 dr_wav 原生 .wav 無損原聲帶串流播放（與 .flac、.mp3 並列支援）。",
+          "保留快速連點配對時未滿 1 秒之計時毫秒數，並重現原版 Win32 sndPlaySoundA 單聲道音效切斷機制。",
+          "修正四語系第 7 關名稱為「左右集中」、補齊 llk2-qt 的 F2 開新局快捷鍵，並讓未上榜分數欄位比照原版留白。"
+        ]
+      },
       {
         name: "llk2-ur v1.1.0<br>（Remastered）",
         date: "2026年11月",

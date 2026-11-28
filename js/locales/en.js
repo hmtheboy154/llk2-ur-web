@@ -34,6 +34,15 @@ window.LLK2_LOCALES["en"] = {
     heading: "Latest News",
     entries: [
       {
+        date: "2026/11/29",
+        highlight: "KAWAI連連看2 — Unofficial Remastered v1.2.0 Released! Classic v1.02 Accuracy Audit & WAV OST Streaming!",
+        bullets: [
+          "Completed a deep procedure-by-procedure gameplay &amp; audio accuracy audit against unpacked <code>D4s.exe (v1.02)</code>: preserved sub-second elapsed milliseconds during rapid-click match fast-forwarding and matched classic Win32 <code>sndPlaySoundA</code> monophonic WAV SFX cut-off.",
+          "Added native lossless <code>.wav</code> OST streaming (<code>dr_wav</code>) alongside <code>.flac</code> and <code>.mp3</code> for custom soundtrack folders (<code>assets/ost/101..103.wav</code>).",
+          "Refined UI parity across all frontends: corrected Stage 7's gravity shift label to <strong>Gather Left/Right</strong>, bound <code>F2</code> to New Game in <code>llk2-qt</code>, and left unpopulated high-score rows blank like classic <code>Form_Table</code>. Grab all 4 native 64-bit packages on <a href=\"#downloads\">Downloads</a>."
+        ]
+      },
+      {
         date: "2026/11/27",
         highlight: "KAWAI連連看2 — Unofficial Remastered v1.1.0 Released! Full Keyboard & Gamepad Support!",
         bullets: [
@@ -94,7 +103,7 @@ window.LLK2_LOCALES["en"] = {
       src: "assets/screenshots/qt_rules_en.png",
       caption: "Localized Game Rules window (preserves the classic tile path diagrams with localized English & Vietnamese text)"
     },
-    rulesText: "Faithful to CHEN PROGRAM STUDY's beloved KAWAI連連看2 (KAWAI Link-Link 2): match two identical tiles (including the 4 Flower & 4 Season match groups) on the 16×9 (144-tile) board using a clear path of at most 2 right-angle turns. Conquer all 7 consecutive classic stages (Static, Shift Up, Down, Left, Right, Split Left/Right, Gather Top/Bottom), or open the brand-new Endless Mode to loop all or specific stages with optional No Time Limit and Unlimited Shuffle!",
+    rulesText: "Faithful to CHEN PROGRAM STUDY's beloved KAWAI連連看2 (KAWAI Link-Link 2): match two identical tiles (including the 4 Flower & 4 Season match groups) on the 16×9 (144-tile) board using a clear path of at most 2 right-angle turns. Conquer all 7 consecutive classic stages (Static, Shift Up, Down, Left, Right, Split Left/Right, Gather Left/Right), or open the brand-new Endless Mode to loop all or specific stages with optional No Time Limit and Unlimited Shuffle!",
     sysReqSection: "System Requirements & Controls",
     sysReqItems: [
       "<strong>Supported Platforms</strong>: Linux (x86_64 &amp; aarch64 AppImage, glibc 2.35+) and Windows 10/11 (64-bit x64 &amp; ARM64 ZIP).",
@@ -110,6 +119,7 @@ window.LLK2_LOCALES["en"] = {
     ],
     changelogPrefix: "Latest Release ",
     changelogItems: [
+      "<strong>v1.2.0 (2026.11.29)</strong> Added lossless .wav OST streaming, refined classic v1.02 rapid-click timer precision and monophonic WAV SFX cut-off, fixed Stage 7 label (Gather Left/Right), bound F2 in llk2-qt, and matched blank empty leaderboard rows.",
       "<strong>v1.1.0 (2026.11.27)</strong> Added full Keyboard and SDL3/SDL2 Gamepad support across all 3 frontends, smart empty-cell auto-skip cursor, toggleable rumble (ON by default), live Controller status in F12 Inspector, and fixed llk2-bui mouse-click keyboard focus.",
       "<strong>v1.0.0 (2026.11.26)</strong> Initial 4-target 64-bit cross-platform release with 100% v1.02 gameplay parity, Endless Mode, 1×–3× &amp; Free Resize scaling, Borderless Fullscreen, 3 audio backends, 4 languages, legacy d4s.hst compatibility, and llk2-launcher Mod Pack Studio."
     ],
@@ -302,6 +312,16 @@ window.LLK2_LOCALES["en"] = {
     tableBanner: "【 Release Lineage & Development History 】",
     cols: ["Version / Release", "Date", "Summary & Changelog"],
     rows: [
+      {
+        name: "llk2-ur v1.2.0<br>(Remastered)",
+        date: "Nov 2026",
+        desc: "Classic v1.02 accuracy audit refinements, lossless WAV OST streaming, and UI parity polish.",
+        bullets: [
+          "Added native .wav OST streaming via dr_wav alongside .flac and .mp3.",
+          "Preserved sub-tick elapsed ms during rapid-click pair fast-forwarding and matched Win32 sndPlaySoundA monophonic WAV SFX cut-off.",
+          "Corrected Stage 7 shift label to Gather Left/Right across all 4 locales, bound F2 to New Game in llk2-qt, and left empty high-score rows blank like Form_Table."
+        ]
+      },
       {
         name: "llk2-ur v1.1.0<br>(Remastered)",
         date: "Nov 2026",
