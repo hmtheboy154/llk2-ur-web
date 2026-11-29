@@ -7,7 +7,7 @@
   "use strict";
 
   var VALID_ROUTES = [
-    "news", "overview", "about", "features", "downloads",
+    "news", "overview", "play", "about", "features", "downloads",
     "assets", "history", "faq", "links"
   ];
 
@@ -44,6 +44,7 @@
   var currentShots = [];
   var activeShotIdx = 0;
   var toastTimer = null;
+  var lastSyncedPlayLang = null;
 
   /* ------------------------------------------------------------------------
      Helpers
@@ -168,6 +169,16 @@
       try { window.localStorage.setItem(THEME_STORAGE_KEY, currentTheme); } catch (_) {}
     }
     updateThemeButtons();
+    var playFrame = document.getElementById("llk2-play-iframe");
+    if (playFrame && playFrame.contentWindow) {
+      try {
+        playFrame.contentWindow.postMessage({ type: "llk2-theme", theme: currentTheme }, window.location.origin);
+      } catch (_) {}
+    }
+    var playPopout = document.getElementById("llk2-play-popout");
+    if (playPopout) {
+      playPopout.href = "play/?lang=" + encodeURIComponent(window.LLK2_I18N.getLang()) + "&theme=" + encodeURIComponent(currentTheme);
+    }
   }
 
   function updateThemeButtons() {
@@ -204,11 +215,12 @@
 
     updateThemeButtons();
 
-    // 10 Sidebar Links (exact CPS function.html order)
+    // Sidebar Links (classic CPS function.html order + Play Now!)
     if (navList) {
       navList.innerHTML = t.nav.map(function (item) {
         var curAttr = item.id === activeSection ? ' aria-current="page"' : "";
-        return '<li><a class="cps-nav-link" href="#' + item.id + '"' + curAttr + '>' + esc(item.label) + "</a></li>";
+        var extraCls = item.id === "play" ? " cps-nav-link-play" : "";
+        return '<li><a class="cps-nav-link' + extraCls + '" href="#' + item.id + '"' + curAttr + '>' + esc(item.label) + "</a></li>";
       }).join("");
     }
 
@@ -264,6 +276,7 @@
     html += '<h1 class="cps-title-main">' + esc(ov.title) + "</h1>";
     html += '<p class="cps-version-line">' + esc(ov.latestPrefix) + "<strong>" + esc(rel.tag) + "</strong> &nbsp;(" + esc(rel.date) + ")</p>";
     html += '<p class="cps-quick-links">';
+    html += '﹝<a href="#play">&nbsp;<strong>' + esc(ov.quickPlay) + '</strong>&nbsp;</a>﹞&nbsp;';
     html += '﹝<a href="#downloads">&nbsp;' + esc(ov.quickDownloads) + '&nbsp;</a>﹞&nbsp;';
     html += '﹝<a href="#features">&nbsp;' + esc(ov.quickFeatures) + '&nbsp;</a>﹞&nbsp;';
     html += '﹝<a href="#assets">&nbsp;' + esc(ov.quickAssets) + "&nbsp;</a>﹞";
@@ -333,6 +346,69 @@
     html += renderFooter(t);
     html += "</div>";
     return html;
+  }
+
+  // 2B. PLAY NOW (Embedded WebAssembly llk2-imgui Player)
+  function renderPlay(t) {
+    var p = t.play;
+    var lang = window.LLK2_I18N.getLang();
+    lastSyncedPlayLang = lang;
+    var embedUrl = "play/?embed=1&lang=" + encodeURIComponent(lang) + "&theme=" + encodeURIComponent(currentTheme);
+    var fullUrl = "play/?lang=" + encodeURIComponent(lang) + "&theme=" + encodeURIComponent(currentTheme);
+
+    var html = '<div class="cps-page-play theme-red-links">';
+    html += '<div class="cps-page-header">';
+    html += '<h1 class="cps-title-main" id="llk2-play-title">' + esc(p.title) + "</h1>";
+    html += '<p class="cps-quick-links">';
+    html += '﹝<a id="llk2-play-popout" href="' + esc(fullUrl) + '" target="_blank" rel="noopener">&nbsp;<span id="llk2-play-popout-lbl">' + esc(p.openFullBtn) + '</span> &#8599;&nbsp;</a>﹞&nbsp;';
+    html += '﹝<a href="#assets">&nbsp;<span id="llk2-play-assets-lbl">' + esc(p.assetsLink) + '</span>&nbsp;</a>﹞&nbsp;';
+    html += '﹝<a href="#downloads">&nbsp;<span id="llk2-play-dl-lbl">' + esc(p.downloadsLink) + "</span>&nbsp;</a>﹞";
+    html += "</p>";
+    html += "</div>";
+
+    html += '<div class="cps-play-frame-wrap">';
+    html += '<iframe id="llk2-play-iframe" class="cps-play-iframe" src="' + esc(embedUrl) + '" title="' + esc(p.title) + '" allow="fullscreen; gamepad" allowfullscreen></iframe>';
+    html += "</div>";
+
+    html += '<div class="cps-play-tips" id="llk2-play-tips">';
+    html += '<strong id="llk2-play-tips-title">' + esc(p.tipsTitle) + "</strong>";
+    html += '<ul id="llk2-play-tips-list">' + p.tips.map(function (item) { return "<li>" + item + "</li>"; }).join("") + "</ul>";
+    html += "</div>";
+
+    html += renderFooter(t);
+    html += "</div>";
+    return html;
+  }
+
+  function updatePlayViewInPlace(t) {
+    var p = t.play;
+    var lang = window.LLK2_I18N.getLang();
+    var titleEl = document.getElementById("llk2-play-title");
+    var popoutEl = document.getElementById("llk2-play-popout");
+    var popoutLbl = document.getElementById("llk2-play-popout-lbl");
+    var assetsLbl = document.getElementById("llk2-play-assets-lbl");
+    var dlLbl = document.getElementById("llk2-play-dl-lbl");
+    var tipsTitle = document.getElementById("llk2-play-tips-title");
+    var tipsList = document.getElementById("llk2-play-tips-list");
+    var footerEl = viewRoot.querySelector(".cps-footer-note");
+    if (titleEl) titleEl.textContent = p.title;
+    if (popoutEl) popoutEl.href = "play/?lang=" + encodeURIComponent(lang) + "&theme=" + encodeURIComponent(currentTheme);
+    if (popoutLbl) popoutLbl.textContent = p.openFullBtn;
+    if (assetsLbl) assetsLbl.textContent = p.assetsLink;
+    if (dlLbl) dlLbl.textContent = p.downloadsLink;
+    if (tipsTitle) tipsTitle.textContent = p.tipsTitle;
+    if (tipsList) tipsList.innerHTML = p.tips.map(function (item) { return "<li>" + item + "</li>"; }).join("");
+    if (footerEl) footerEl.textContent = t.meta.footerNote;
+
+    if (lang !== lastSyncedPlayLang) {
+      lastSyncedPlayLang = lang;
+      var playFrame = document.getElementById("llk2-play-iframe");
+      if (playFrame && playFrame.contentWindow) {
+        try {
+          playFrame.contentWindow.postMessage({ type: "llk2-lang", lang: lang }, window.location.origin);
+        } catch (_) {}
+      }
+    }
   }
 
   // 3. ABOUT (personal.htm: 600px #0080FF bordered table with 【...】 azure headers)
@@ -666,10 +742,17 @@
 
     renderChrome(route.section);
 
+    // Preserve active WebAssembly game iframe on language/release background updates
+    if (route.section === "play" && scrollMode === "preserve" && document.getElementById("llk2-play-iframe")) {
+      updatePlayViewInPlace(t);
+      return;
+    }
+
     var markup = "";
     switch (route.section) {
       case "news":      markup = renderNews(t); break;
       case "overview":  markup = renderOverview(t); break;
+      case "play":      markup = renderPlay(t); break;
       case "about":     markup = renderAbout(t); break;
       case "features":  markup = renderFeatures(t); break;
       case "downloads": markup = renderDownloads(t); break;

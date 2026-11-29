@@ -1232,6 +1232,49 @@ code.cps-inline-code {
 }
 
 /* ==========================================================================
+   Play Now! (Embedded WebAssembly Player View)
+   ========================================================================== */
+
+.cps-page-play {
+  width: 100%;
+  max-width: 840px;
+}
+
+.cps-play-frame-wrap {
+  width: 100%;
+  border: 3px solid var(--cps-azure);
+  background: #0f131a;
+  margin: 10px 0 12px 0;
+  overflow: hidden;
+}
+
+.cps-play-iframe {
+  display: block;
+  width: 100%;
+  height: 700px;
+  border: 0;
+  background: #0f131a;
+}
+
+.cps-play-tips {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: var(--cps-status-bg);
+  border: 1px solid var(--cps-code-border);
+  font-size: 9.5pt;
+  line-height: 1.5;
+}
+
+.cps-play-tips ul {
+  margin: 4px 0 0 0;
+  padding-left: 18px;
+}
+
+.cps-nav-link-play {
+  font-weight: bold;
+}
+
+/* ==========================================================================
    Responsive Breakpoints (Classic 800x600 stays 100% faithful; < 760px drawer)
    ========================================================================== */
 

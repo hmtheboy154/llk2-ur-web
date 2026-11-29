@@ -22,6 +22,7 @@ window.LLK2_LOCALES["en"] = {
   nav: [
     { id: "news",      label: "News" },
     { id: "overview",  label: "Overview" },
+    { id: "play",      label: "Play Now!" },
     { id: "about",     label: "About" },
     { id: "features",  label: "Features" },
     { id: "downloads", label: "Downloads" },
@@ -73,6 +74,7 @@ window.LLK2_LOCALES["en"] = {
   overview: {
     title: "◎ KAWAI連連看2 — Unofficial Remastered ◎",
     latestPrefix: "Latest Version: ",
+    quickPlay: "Play Now!",
     quickDownloads: "Downloads",
     quickFeatures: "Features",
     quickAssets: "Asset Setup Guide",
@@ -126,6 +128,18 @@ window.LLK2_LOCALES["en"] = {
     downloadSection: "Software Downloads",
     freewareText: "Free & open-source software (original code released under CC0-1.0)",
     dlAllLink: "View all 4 platform downloads, SHA256SUMS & build instructions"
+  },
+  play: {
+    title: "◎ Play KAWAI連連看2 in Your Browser (WebAssembly) ◎",
+    openFullBtn: "Open Full Page",
+    assetsLink: "Asset Setup Guide",
+    downloadsLink: "Desktop Downloads",
+    tipsTitle: "WebAssembly Edition Notes (llk2-imgui · SDL3 · WebGL)",
+    tips: [
+      "<strong>100% local in your browser</strong>: Drop your own original <code>D4s.exe (v1.02)</code>, <code>lianliankan2.ExE (v1.00-cn)</code>, <code>.zip</code>, or Mod Pack folder once — unpacked assets, settings, and high scores persist locally in your browser's <strong>IndexedDB</strong>.",
+      "<strong>On-demand GeneralUser-GS SoundFont (31 MB)</strong>: Starts instantly with a lightweight built-in synth; open <strong>Settings → Music Playback Device → Download GeneralUser-GS.sf2 (31 MB)...</strong> inside the game anytime to stream &amp; cache the full General MIDI SoundFont.",
+      "<strong>Full controls &amp; legacy saves</strong>: Supports Mouse (Right-click to cancel), Keyboard (Arrows / WASD / Enter / Tab / F2 / F11 / F12), Web Gamepads, custom OST audio, and <code>d4s.hst</code> Import/Export."
+    ]
   },
   about: {
     sections: [

@@ -22,6 +22,7 @@ window.LLK2_LOCALES["vi"] = {
   nav: [
     { id: "news",      label: "Tin tức" },
     { id: "overview",  label: "Giới thiệu" },
+    { id: "play",      label: "Chơi ngay!" },
     { id: "about",     label: "Về dự án" },
     { id: "features",  label: "Tính năng" },
     { id: "downloads", label: "Tải xuống" },
@@ -73,6 +74,7 @@ window.LLK2_LOCALES["vi"] = {
   overview: {
     title: "◎ KAWAI連連看2 — Bản Làm Lại Không Chính Thức ◎",
     latestPrefix: "Phiên bản mới nhất: ",
+    quickPlay: "Chơi ngay!",
     quickDownloads: "Tải xuống ngay",
     quickFeatures: "So sánh tính năng",
     quickAssets: "Hướng dẫn trích xuất tài nguyên",
@@ -126,6 +128,18 @@ window.LLK2_LOCALES["vi"] = {
     downloadSection: "Tải phần mềm",
     freewareText: "Phần mềm tự do mã nguồn mở miễn phí (mã gốc theo giấy phép CC0-1.0)",
     dlAllLink: "Xem tất cả 4 bản tải xuống, SHA256SUMS và hướng dẫn biên dịch"
+  },
+  play: {
+    title: "◎ Chơi KAWAI連連看2 trực tiếp trên trình duyệt (WebAssembly) ◎",
+    openFullBtn: "Mở toàn trang",
+    assetsLink: "Hướng dẫn tài nguyên",
+    downloadsLink: "Tải bản máy tính",
+    tipsTitle: "Thông tin bản WebAssembly (llk2-imgui · SDL3 · WebGL)",
+    tips: [
+      "<strong>Chạy 100% cục bộ trên trình duyệt</strong>: Chỉ cần kéo thả một lần tệp <code>D4s.exe (v1.02)</code>, <code>lianliankan2.ExE (v1.00-cn)</code>, <code>.zip</code> hoặc thư mục Mod của riêng bạn — tài nguyên, cài đặt và bảng điểm sẽ lưu trong <strong>IndexedDB</strong> của trình duyệt.",
+      "<strong>Tải SoundFont GeneralUser-GS (31 MB) theo nhu cầu</strong>: Game khởi động tức thì với bộ tổng hợp nhẹ tích hợp; bất cứ lúc nào bạn có thể vào <strong>Cài đặt → Thiết bị phát nhạc → Tải GeneralUser-GS.sf2 (31 MB)...</strong> ngay trong game để tải kèm thanh tiến trình và lưu đệm.",
+      "<strong>Điều khiển &amp; lưu điểm đầy đủ</strong>: Hỗ trợ Chuột (chuột phải để hủy chọn), Bàn phím (Mũi tên / WASD / Enter / Tab / F2 / F11 / F12), Tay cầm, nhạc OST tùy chỉnh và Nhập/Xuất tệp <code>d4s.hst</code>."
+    ]
   },
   about: {
     sections: [

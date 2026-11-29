@@ -10,7 +10,8 @@ Static GitHub Pages website for **[KAWAI連連看2 — Unofficial Remastered](ht
 - **Full 4-Language Support**: Automatic browser locale detection with live switching between Traditional Chinese (`zh-TW`), Simplified Chinese (`zh-CN`), English (`en`), and Vietnamese (`vi`), persisted in `localStorage`.
 - **Retro Light & Dark Mode**: Classic `#FFFFFF` CPS default plus a deep-slate Dark Mode toggle persisted in `localStorage` with automatic banner switching (`hmtheboy154-banner-black.png` / `hmtheboy154-banner-white.png`).
 - **Live GitHub Releases Integration**: Fetches the latest release metadata, download sizes, and total download count from `hmtheboy154/llk2-ur-releases`, with verified static `v1.2.0` fallback data when offline or rate-limited.
-- **Zero Dependencies / Zero Build Step**: Pure static HTML, CSS, and vanilla JS — deployed directly via GitHub Pages.
+- **Play in Browser (WebAssembly)**: Bundles the compiled `llk2-imgui` SDL3/WebGL WebAssembly player under `play/` (`#play` — **"Play Now!"**), featuring 100% client-side `D4s.exe`/`lianliankan2.ExE`/ZIP/Mod extraction into IndexedDB and on-demand `GeneralUser-GS.sf2` SoundFont streaming with a live progress bar.
+- **Zero Dependencies / Zero Build Step**: Pure static HTML, CSS, vanilla JS, and precompiled WebAssembly — deployed directly via GitHub Pages.
 
 ## Local Preview
 

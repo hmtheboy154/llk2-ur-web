@@ -22,6 +22,7 @@ window.LLK2_LOCALES["zh-TW"] = {
   nav: [
     { id: "news",      label: "最新訊息" },
     { id: "overview",  label: "遊戲介紹" },
+    { id: "play",      label: "立即遊玩！" },
     { id: "about",     label: "關於專案" },
     { id: "features",  label: "功能比較" },
     { id: "downloads", label: "檔案下載" },
@@ -73,6 +74,7 @@ window.LLK2_LOCALES["zh-TW"] = {
   overview: {
     title: "◎ KAWAI連連看2 — 非官方重製版 ◎",
     latestPrefix: "最新版本：",
+    quickPlay: "立即線上遊玩！",
     quickDownloads: "前往檔案下載",
     quickFeatures: "完整功能比較",
     quickAssets: "素材解包教學",
@@ -126,6 +128,18 @@ window.LLK2_LOCALES["zh-TW"] = {
     downloadSection: "軟體下載",
     freewareText: "本重製版為開源自由使用軟體（原始碼採 CC0-1.0 釋出）",
     dlAllLink: "查看全部 4 種平台下載、SHA256SUMS 與編譯說明"
+  },
+  play: {
+    title: "◎ KAWAI連連看2 — 瀏覽器線上遊玩 (WebAssembly) ◎",
+    openFullBtn: "於完整視窗開啟",
+    assetsLink: "素材準備說明",
+    downloadsLink: "桌面版下載",
+    tipsTitle: "WebAssembly 網頁版說明（llk2-imgui · SDL3 · WebGL）",
+    tips: [
+      "<strong>100% 瀏覽器本機運算</strong>：只需拖曳一次您的原版 <code>D4s.exe (v1.02)</code>、<code>lianliankan2.ExE (v1.00-cn)</code>、<code>.zip</code> 或模組資料夾，素材、設定與高分紀錄皆會安全儲存在瀏覽器 <strong>IndexedDB</strong> 中，絕不上傳伺服器。",
+      "<strong>隨選下載 GeneralUser-GS 音色庫 (31 MB)</strong>：預設以輕量內建合成器秒開遊玩；隨時於遊戲內 <strong>設定 → 音樂播放裝置 → 下載 GeneralUser-GS.sf2 (31 MB)...</strong> 即可串流下載並快取高品質音色庫。",
+      "<strong>完整操控與存檔相容</strong>：支援滑鼠（右鍵取消）、鍵盤（方向鍵／WASD／Enter／Tab／F2／F11／F12）、遊戲手把、自訂 OST 與傳統 <code>d4s.hst</code> 匯入匯出。"
+    ]
   },
   about: {
     sections: [
