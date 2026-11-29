@@ -1,0 +1,142 @@
+name: Build WASM & Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      wasm_ref:
+        description: "Branch, tag, or commit SHA in hmtheboy154/llk2-re to build for play/"
+        required: false
+        default: "remastered-wasm"
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build llk2-imgui (WASM) & Stage Site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout companion website (llk2-ur-web)
+        uses: actions/checkout@v7
+        with:
+          path: site
+
+      - name: Checkout game source (llk2-re @ remastered-wasm)
+        uses: actions/checkout@v7
+        with:
+          repository: hmtheboy154/llk2-re
+          ref: ${{ inputs.wasm_ref || 'remastered-wasm' }}
+          path: llk2-re
+          submodules: false
+
+      - name: Initialize required WASM submodules (TinySoundFont, stb, dr_libs, imgui)
+        working-directory: llk2-re
+        run: |
+          git submodule update --init --depth 1 \
+            subprojects/TinySoundFont \
+            subprojects/stb \
+            subprojects/dr_libs \
+            subprojects/imgui
+
+      - name: Install Ninja build tool
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+
+      - name: Setup Emscripten SDK
+        uses: mymindstorm/setup-emsdk@v16
+        with:
+          version: latest
+          actions-cache-folder: emsdk-cache
+
+      - name: Record Emscripten & WASM commit versions
+        id: meta
+        run: |
+          EM_VER=$(emcc --version | head -n 1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || echo "latest")
+          WASM_SHA=$(git -C llk2-re rev-parse --short HEAD)
+          echo "em_ver=${EM_VER}" >> "$GITHUB_OUTPUT"
+          echo "wasm_sha=${WASM_SHA}" >> "$GITHUB_OUTPUT"
+          echo "Emscripten: ${EM_VER}, llk2-re: ${WASM_SHA}"
+
+      - name: Cache compiled Emscripten ports (SDL3, FreeType, sysroot)
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.EMSDK }}/upstream/emscripten/cache
+          key: emsdk-ports-${{ runner.os }}-${{ steps.meta.outputs.em_ver }}-sdl3-ft
+          restore-keys: |
+            emsdk-ports-${{ runner.os }}-${{ steps.meta.outputs.em_ver }}-
+
+      - name: Build llk2-imgui WebAssembly bundle
+        working-directory: llk2-re
+        run: |
+          mkdir -p "$EMSDK/upstream/emscripten/cache/sysroot/lib/pkgconfig" \
+                   "$EMSDK/upstream/emscripten/cache/sysroot/lib/cmake/SDL3"
+          emcmake cmake -B build-wasm -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-wasm -j"$(nproc)"
+          ls -lh build-wasm/web/
+
+      - name: Stage static site & play/ with cache-busting
+        env:
+          WASM_SHA: ${{ steps.meta.outputs.wasm_sha }}
+        run: |
+          rm -rf dist
+          mkdir -p dist/play
+          cp site/index.html dist/
+          cp -r site/css site/js site/assets dist/
+          touch dist/.nojekyll
+
+          cp llk2-re/build-wasm/web/index.html \
+             llk2-re/build-wasm/web/style.css \
+             llk2-re/build-wasm/web/extractor.js \
+             llk2-re/build-wasm/web/player.js \
+             llk2-re/build-wasm/web/llk2-imgui.js \
+             llk2-re/build-wasm/web/llk2-imgui.wasm \
+             llk2-re/build-wasm/web/llk2-imgui.data \
+             llk2-re/web/fonts/OFL-LICENSE.txt \
+             dist/play/
+
+          python3 - <<'PY'
+          import os
+          sha = os.environ["WASM_SHA"]
+          p = "dist/play/index.html"
+          html = open(p, "r", encoding="utf-8").read()
+          html = html.replace('href="style.css"', f'href="style.css?v={sha}"')
+          html = html.replace('src="extractor.js"', f'src="extractor.js?v={sha}"')
+          html = html.replace('src="llk2-imgui.js"', f'src="llk2-imgui.js?v={sha}"')
+          html = html.replace('src="player.js"', f'src="player.js?v={sha}"')
+          marker = '<script src="extractor.js'
+          inject = f'<script>window.LLK2_WASM_BUILD="{sha}";</script>\n  '
+          assert marker in html, "Expected extractor.js script tag in play/index.html"
+          html = html.replace(marker, inject + marker, 1)
+          open(p, "w", encoding="utf-8").write(html)
+          print(f"Injected cache-busting tag ?v={sha} into dist/play/index.html")
+          PY
+
+          ls -lh dist/ dist/play/
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy artifact
+        id: deployment
+        uses: actions/deploy-pages@v5

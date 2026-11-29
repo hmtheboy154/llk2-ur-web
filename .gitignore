@@ -1,6 +1,2 @@
-.DS_Store
-Thumbs.db
-*.swp
-*~
-.vscode/
-.idea/
+# play/ is compiled automatically from hmtheboy154/llk2-re@remastered-wasm by GitHub Actions
+play/
