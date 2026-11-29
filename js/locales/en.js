@@ -3,7 +3,7 @@ window.LLK2_LOCALES = window.LLK2_LOCALES || {};
 
 window.LLK2_LOCALES["en"] = {
   meta: {
-    siteTitle: "KAWAI連連看2 — Unofficial Remastered",
+    siteTitle: "KAWAI連連看2 — Unofficial Remaster",
     menuToggle: "Menu",
     since: "Since 2026/11",
     best: "Best 800x600",
@@ -17,7 +17,7 @@ window.LLK2_LOCALES["en"] = {
     themeLight: "Light",
     themeDark: "Dark",
     clickZoom: "(Click screenshot to view full framed window)",
-    footerNote: "KAWAI連連看2 — Unofficial Remastered (llk2-ur) Companion Site | Classic early-2000s layout paying tribute to CHEN PROGRAM STUDY. Original code is CC0-1.0; no copyrighted game assets are distributed."
+    footerNote: "KAWAI連連看2 — Unofficial Remaster (llk2-ur) Companion Site | Classic early-2000s layout paying tribute to CHEN PROGRAM STUDY. Original code is CC0-1.0; no copyrighted game assets are distributed."
   },
   nav: [
     { id: "news",      label: "News" },
@@ -36,7 +36,7 @@ window.LLK2_LOCALES["en"] = {
     entries: [
       {
         date: "2026/11/29",
-        highlight: "KAWAI連連看2 — Unofficial Remastered v1.2.0 Released! Classic v1.02 Accuracy Audit & WAV OST Streaming!",
+        highlight: "KAWAI連連看2 — Unofficial Remaster v1.2.0 Released! Classic v1.02 Accuracy Audit & WAV OST Streaming!",
         bullets: [
           "Completed a deep procedure-by-procedure gameplay &amp; audio accuracy audit against unpacked <code>D4s.exe (v1.02)</code>: preserved sub-second elapsed milliseconds during rapid-click match fast-forwarding and matched classic Win32 <code>sndPlaySoundA</code> monophonic WAV SFX cut-off.",
           "Added native lossless <code>.wav</code> OST streaming (<code>dr_wav</code>) alongside <code>.flac</code> and <code>.mp3</code> for custom soundtrack folders (<code>assets/ost/101..103.wav</code>).",
@@ -45,7 +45,7 @@ window.LLK2_LOCALES["en"] = {
       },
       {
         date: "2026/11/27",
-        highlight: "KAWAI連連看2 — Unofficial Remastered v1.1.0 Released! Full Keyboard & Gamepad Support!",
+        highlight: "KAWAI連連看2 — Unofficial Remaster v1.1.0 Released! Full Keyboard & Gamepad Support!",
         bullets: [
           "All three game frontends (<code>llk2-qt</code>, <code>llk2-imgui</code>, <code>llk2-bui</code>) now feature seamless <strong>Keyboard (Arrow Keys / WASD)</strong> and <strong>SDL3/SDL2 Gamepad</strong> play (Xbox, PlayStation DualSense, Switch Pro, and Steam Deck).",
           "Added a smart empty-cell auto-skip board cursor with a crisp cyan/white frame that switches effortlessly with mouse hover, toggleable SFX-driven haptic rumble (ON by default in Settings), and live connected Controller readout in the <code>F12</code> Inspector.",
@@ -72,7 +72,7 @@ window.LLK2_LOCALES["en"] = {
     ]
   },
   overview: {
-    title: "◎ KAWAI連連看2 — Unofficial Remastered ◎",
+    title: "◎ KAWAI連連看2 — Unofficial Remaster ◎",
     latestPrefix: "Latest Version: ",
     quickPlay: "Play Now!",
     quickDownloads: "Downloads",
@@ -145,7 +145,7 @@ window.LLK2_LOCALES["en"] = {
     sections: [
       {
         title: "【About This Project】",
-        html: "Project: KAWAI連連看2 - Unofficial Remastered (<code>llk2-ur</code>) · <a href=\"https://github.com/hmtheboy154/llk2-re/tree/remastered\" target=\"_blank\" rel=\"noopener\">GitHub (remastered)</a><br>Maintainer: <a href=\"https://github.com/hmtheboy154\" target=\"_blank\" rel=\"noopener\"><strong>hmtheboy154</strong></a> (built in collaboration with AI)<br>Site Launched: November 2026<br><br>This project preserves the childhood classic <em>KAWAI連連看2</em> as a fast, accurate, native 64-bit experience on modern Linux and Windows desktops — keeping every nuance of its original mechanics, timing, and charm intact."
+        html: "Project: KAWAI連連看2 - Unofficial Remaster (<code>llk2-ur</code>) · <a href=\"https://github.com/hmtheboy154/llk2-re/tree/remastered\" target=\"_blank\" rel=\"noopener\">GitHub (remastered)</a><br>Maintainer: <a href=\"https://github.com/hmtheboy154\" target=\"_blank\" rel=\"noopener\"><strong>hmtheboy154</strong></a> (built in collaboration with AI)<br>Site Launched: November 2026<br><br>This project preserves the childhood classic <em>KAWAI連連看2</em> as a fast, accurate, native 64-bit experience on modern Linux and Windows desktops — keeping every nuance of its original mechanics, timing, and charm intact."
       },
       {
         title: "【Architecture & Open-Source Licensing】",
@@ -192,7 +192,7 @@ window.LLK2_LOCALES["en"] = {
       }
     ],
     compareBanner: "REMASTERED VS ORIGINAL 1999 VB5 COMPARISON",
-    compareCols: ["Category", "Original 1999 VB5 (v1.02 / v1.00-cn)", "Unofficial Remastered"],
+    compareCols: ["Category", "Original 1999 VB5 (v1.02 / v1.00-cn)", "Unofficial Remaster"],
     compareRows: [
       ["Platforms", "Windows 95/98/XP (32-bit VB5 + Win32 GDI)", "Linux, Windows (native 64-bit C++20 + SDL3/SDL2)"],
       ["UI Frontends", "Single fixed VB5 Win32 form", "3 separate frontends (Qt 6 / Dear ImGui / BUI) + standalone llk2-launcher"],
@@ -259,7 +259,7 @@ window.LLK2_LOCALES["en"] = {
   assets: {
     title: "◎ Assets, OST, SoundFonts & Mod Packs ◎",
     introParagraphs: [
-      "KAWAI連連看2 — Unofficial Remastered distributes source code and clean binaries only. No copyrighted images, icons, sound effects, MIDIs, or commercial OST tracks are bundled. Extract all 21 required files locally in seconds from your own copy of the original freeware executable.",
+      "KAWAI連連看2 — Unofficial Remaster distributes source code and clean binaries only. No copyrighted images, icons, sound effects, MIDIs, or commercial OST tracks are bundled. Extract all 21 required files locally in seconds from your own copy of the original freeware executable.",
       "Once extracted, you can import lossless OST audio, load any custom .sf2 SoundFont, or customize tiles and backgrounds visually in the built-in Mod Pack Studio."
     ],
     shotCaption: "llk2-launcher Assets & Mods tab: drag-and-drop EXE/ZIP extraction with SHA-256 check and built-in Mod Pack Studio",

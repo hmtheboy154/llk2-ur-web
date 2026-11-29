@@ -1,8 +1,8 @@
-# KAWAI連連看2 — Unofficial Remastered (Companion Website)
+# KAWAI連連看2 — Unofficial Remaster (Companion Website)
 
 Live site: **https://hmtheboy154.github.io/llk2-ur-web/**
 
-Static GitHub Pages website for **[KAWAI連連看2 — Unofficial Remastered](https://github.com/hmtheboy154/llk2-re/tree/remastered)** (`llk2-ur`), faithfully recreating the classic early-2000s **CHEN PROGRAM STUDY (CPS)** HiNet portal aesthetic using modern HTML5, CSS3 Grid, and vanilla JavaScript.
+Static GitHub Pages website for **[KAWAI連連看2 — Unofficial Remaster](https://github.com/hmtheboy154/llk2-re/tree/remastered)** (`llk2-ur`), faithfully recreating the classic early-2000s **CHEN PROGRAM STUDY (CPS)** HiNet portal aesthetic using modern HTML5, CSS3 Grid, and vanilla JavaScript.
 
 ## Highlights
 

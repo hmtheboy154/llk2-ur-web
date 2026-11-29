@@ -3,7 +3,7 @@ window.LLK2_LOCALES = window.LLK2_LOCALES || {};
 
 window.LLK2_LOCALES["zh-CN"] = {
   meta: {
-    siteTitle: "KAWAI連連看2 — Unofficial Remastered",
+    siteTitle: "KAWAI連連看2 — Unofficial Remaster",
     menuToggle: "菜单",
     since: "Since 2026/11",
     best: "Best 800x600",
@@ -17,7 +17,7 @@ window.LLK2_LOCALES["zh-CN"] = {
     themeLight: "浅色",
     themeDark: "深色",
     clickZoom: "（点击图片可放大查看完整窗口）",
-    footerNote: "KAWAI连连看2 — Unofficial Remastered (llk2-ur) 项目网站｜页面风格致敬 2000 年代 CHEN PROGRAM STUDY 经典个人网站，原创源码采用 CC0-1.0 开源，不分发任何原版版权素材。"
+    footerNote: "KAWAI连连看2 — Unofficial Remaster (llk2-ur) 项目网站｜页面风格致敬 2000 年代 CHEN PROGRAM STUDY 经典个人网站，原创源码采用 CC0-1.0 开源，不分发任何原版版权素材。"
   },
   nav: [
     { id: "news",      label: "最新消息" },
@@ -36,7 +36,7 @@ window.LLK2_LOCALES["zh-CN"] = {
     entries: [
       {
         date: "2026/11/29",
-        highlight: "KAWAI连连看2 — Unofficial Remastered v1.2.0 正式发布！原版 v1.02 精准度深度校准与 WAV 原声带支持！",
+        highlight: "KAWAI连连看2 — Unofficial Remaster v1.2.0 正式发布！原版 v1.02 精准度深度校准与 WAV 原声带支持！",
         bullets: [
           "对照原版 <code>D4s.exe (v1.02)</code> 反汇编逻辑完成深度核验：保留快速连点消除时的亚秒级计时累计，并还原 Win32 <code>sndPlaySoundA</code> 单声道音效即时打断手感。",
           "无损 OST 音频后端在 <code>.flac</code> 与 <code>.mp3</code> 基础上，新增原生 <code>.wav</code> 流式播放支持（<code>dr_wav</code>）。",
@@ -45,7 +45,7 @@ window.LLK2_LOCALES["zh-CN"] = {
       },
       {
         date: "2026/11/27",
-        highlight: "KAWAI连连看2 — Unofficial Remastered v1.1.0 正式发布！全面加入键盘与游戏手柄支持！",
+        highlight: "KAWAI连连看2 — Unofficial Remaster v1.1.0 正式发布！全面加入键盘与游戏手柄支持！",
         bullets: [
           "三大前端（llk2-qt、llk2-imgui、llk2-bui）全面新增<strong>键盘方向键 / WASD</strong> 与 <strong>SDL3 / SDL2 游戏手柄</strong>操作（支持 Xbox、PlayStation DualSense、Switch Pro 及 Steam Deck）。",
           "新增智能“自动跳过空格”棋盘光标与高对比青白外框，可与经典鼠标操作无缝切换；内置配对/过关/重排震动反馈（默认开启，可在设置中开关），并在 <code>F12</code> 状态监视器中实时显示已连接手柄名称。",
@@ -145,7 +145,7 @@ window.LLK2_LOCALES["zh-CN"] = {
     sections: [
       {
         title: "【关于本项目】",
-        html: "项目名称：KAWAI连连看2 — Unofficial Remastered（<code>llk2-ur</code>）· <a href=\"https://github.com/hmtheboy154/llk2-re/tree/remastered\" target=\"_blank\" rel=\"noopener\">GitHub (remastered)</a><br>维护者：<a href=\"https://github.com/hmtheboy154\" target=\"_blank\" rel=\"noopener\"><strong>hmtheboy154</strong></a>（与 AI 协作构建）<br>网站建置：2026 年 11 月<br><br>本项目致力于保存陪伴无数玩家童年的经典益智游戏《KAWAI连连看2》，在严格保持原版手感、关卡重力规则与计分逻辑的前提下，让它能够以原生 64 位形态稳定运行在现代 Linux 与 Windows 桌面平台上。"
+        html: "项目名称：KAWAI连连看2 — Unofficial Remaster（<code>llk2-ur</code>）· <a href=\"https://github.com/hmtheboy154/llk2-re/tree/remastered\" target=\"_blank\" rel=\"noopener\">GitHub (remastered)</a><br>维护者：<a href=\"https://github.com/hmtheboy154\" target=\"_blank\" rel=\"noopener\"><strong>hmtheboy154</strong></a>（与 AI 协作构建）<br>网站建置：2026 年 11 月<br><br>本项目致力于保存陪伴无数玩家童年的经典益智游戏《KAWAI连连看2》，在严格保持原版手感、关卡重力规则与计分逻辑的前提下，让它能够以原生 64 位形态稳定运行在现代 Linux 与 Windows 桌面平台上。"
       },
       {
         title: "【技术架构与开源协议】",

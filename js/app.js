@@ -1,5 +1,5 @@
 /* ==========================================================================
-   KAWAI連連看2 — Unofficial Remastered (llk2-ur)
+   KAWAI連連看2 — Unofficial Remaster (llk2-ur)
    CPS Classic Portal SPA Router, View Renderers, LED Counter, Lightbox & UX
    ========================================================================== */
 

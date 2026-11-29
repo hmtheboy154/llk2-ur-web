@@ -3,7 +3,7 @@ window.LLK2_LOCALES = window.LLK2_LOCALES || {};
 
 window.LLK2_LOCALES["vi"] = {
   meta: {
-    siteTitle: "KAWAI連連看2 — Unofficial Remastered",
+    siteTitle: "KAWAI連連看2 — Unofficial Remaster",
     menuToggle: "Menu",
     since: "Since 2026/11",
     best: "Best 800x600",
@@ -17,7 +17,7 @@ window.LLK2_LOCALES["vi"] = {
     themeLight: "Sáng",
     themeDark: "Tối",
     clickZoom: "(Nhấn vào ảnh để phóng to toàn bộ cửa sổ)",
-    footerNote: "Trang giới thiệu KAWAI連連看2 — Unofficial Remastered (llk2-ur) | Giao diện cổ điển đầu thập niên 2000 tri ân CHEN PROGRAM STUDY. Mã nguồn gốc theo giấy phép CC0-1.0, không phân phối tài nguyên bản quyền."
+    footerNote: "Trang giới thiệu KAWAI連連看2 — Unofficial Remaster (llk2-ur) | Giao diện cổ điển đầu thập niên 2000 tri ân CHEN PROGRAM STUDY. Mã nguồn gốc theo giấy phép CC0-1.0, không phân phối tài nguyên bản quyền."
   },
   nav: [
     { id: "news",      label: "Tin tức" },
@@ -36,7 +36,7 @@ window.LLK2_LOCALES["vi"] = {
     entries: [
       {
         date: "2026/11/29",
-        highlight: "Phát hành KAWAI連連看2 — Unofficial Remastered v1.2.0! Tinh chỉnh chuẩn xác bản gốc v1.02 & Hỗ trợ OST WAV!",
+        highlight: "Phát hành KAWAI連連看2 — Unofficial Remaster v1.2.0! Tinh chỉnh chuẩn xác bản gốc v1.02 & Hỗ trợ OST WAV!",
         bullets: [
           "Rà soát chuyên sâu từng thủ tục mã máy với <code>D4s.exe (v1.02)</code>: giữ nguyên mili-giây đếm giờ khi nhấp ghép bài liên tiếp và tái hiện đúng cơ chế ngắt âm đơn kênh <code>sndPlaySoundA</code> của Win32.",
           "Bổ sung phát nhạc nền OST lossless định dạng <code>.wav</code> (<code>dr_wav</code>) bên cạnh <code>.flac</code> và <code>.mp3</code> trong thư mục <code>assets/ost/</code>.",
@@ -45,7 +45,7 @@ window.LLK2_LOCALES["vi"] = {
       },
       {
         date: "2026/11/27",
-        highlight: "Phát hành KAWAI連連看2 — Unofficial Remastered v1.1.0! Hỗ trợ đầy đủ Bàn phím & Tay cầm!",
+        highlight: "Phát hành KAWAI連連看2 — Unofficial Remaster v1.1.0! Hỗ trợ đầy đủ Bàn phím & Tay cầm!",
         bullets: [
           "Cả 3 giao diện (<code>llk2-qt</code>, <code>llk2-imgui</code>, <code>llk2-bui</code>) nay đều hỗ trợ <strong>Bàn phím (Phím mũi tên / WASD)</strong> và <strong>Tay cầm chơi game SDL3/SDL2</strong> (Xbox, PlayStation DualSense, Switch Pro, Steam Deck).",
           "Bổ sung con trỏ bàn cờ thông minh tự động bỏ qua ô trống với viền xanh/trắng nổi bật (chuyển đổi mượt với chuột), rung phản hồi theo hiệu ứng âm thanh (bật mặc định, tùy chỉnh trong Cài đặt) và hiển thị tên tay cầm trực tiếp trong <code>F12</code> Bộ giám sát.",
@@ -145,7 +145,7 @@ window.LLK2_LOCALES["vi"] = {
     sections: [
       {
         title: "【Giới thiệu dự án】",
-        html: "Dự án: KAWAI連連看2 - Unofficial Remastered (<code>llk2-ur</code>) · <a href=\"https://github.com/hmtheboy154/llk2-re/tree/remastered\" target=\"_blank\" rel=\"noopener\">GitHub (remastered)</a><br>Người duy trì: <a href=\"https://github.com/hmtheboy154\" target=\"_blank\" rel=\"noopener\"><strong>hmtheboy154</strong></a> (cùng sự hỗ trợ của AI)<br>Ra mắt trang web: Tháng 11/2026<br><br>Dự án hướng đến việc bảo tồn tựa game nối thú <em>KAWAI連連看2</em> gắn liền với tuổi thơ của bao thế hệ, giúp trò chơi chạy mượt mà ở chế độ 64-bit gốc trên Linux và Windows hiện đại mà không đánh mất cảm giác bấm tay nguyên bản."
+        html: "Dự án: KAWAI連連看2 - Unofficial Remaster (<code>llk2-ur</code>) · <a href=\"https://github.com/hmtheboy154/llk2-re/tree/remastered\" target=\"_blank\" rel=\"noopener\">GitHub (remastered)</a><br>Người duy trì: <a href=\"https://github.com/hmtheboy154\" target=\"_blank\" rel=\"noopener\"><strong>hmtheboy154</strong></a> (cùng sự hỗ trợ của AI)<br>Ra mắt trang web: Tháng 11/2026<br><br>Dự án hướng đến việc bảo tồn tựa game nối thú <em>KAWAI連連看2</em> gắn liền với tuổi thơ của bao thế hệ, giúp trò chơi chạy mượt mà ở chế độ 64-bit gốc trên Linux và Windows hiện đại mà không đánh mất cảm giác bấm tay nguyên bản."
       },
       {
         title: "【Kiến trúc & Giấy phép mã nguồn mở】",
@@ -259,7 +259,7 @@ window.LLK2_LOCALES["vi"] = {
   assets: {
     title: "◎ Chuẩn bị Tài nguyên, OST, SoundFont & Mod ◎",
     introParagraphs: [
-      "KAWAI連連看2 — Unofficial Remastered chỉ cung cấp mã nguồn và chương trình viết mới, không phân phối hình ảnh, âm thanh, nhạc MIDI hay OST có bản quyền. Bạn có thể tự trích xuất đủ 21 tệp cần thiết trong vài giây từ bản sao tệp gốc miễn phí sẵn có.",
+      "KAWAI連連看2 — Unofficial Remaster chỉ cung cấp mã nguồn và chương trình viết mới, không phân phối hình ảnh, âm thanh, nhạc MIDI hay OST có bản quyền. Bạn có thể tự trích xuất đủ 21 tệp cần thiết trong vài giây từ bản sao tệp gốc miễn phí sẵn có.",
       "Sau khi trích xuất, bạn có thể nhập thêm nhạc nền OST lossless, thay bộ âm sắc .sf2 SoundFont hoặc tự tạo gói Mod quân bài ngay trong Xưởng Mod tích hợp."
     ],
     shotCaption: "Thẻ Tài nguyên & Mod trên llk2-launcher: kéo thả tệp EXE/ZIP để tự kiểm tra SHA-256 và chỉnh sửa gói Mod trực quan",
