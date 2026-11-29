@@ -8,6 +8,7 @@
   var REPO = "hmtheboy154/llk2-ur-releases";
   var API_RELEASES = "https://api.github.com/repos/" + REPO + "/releases?per_page=100";
   var API_UNGH = "https://ungh.cc/repos/" + REPO + "/releases";
+  var API_SHIELDS = "https://img.shields.io/github/downloads/" + REPO + "/total.json";
   var ALLOWED_DL_PREFIX = "https://github.com/" + REPO + "/releases/download/";
   var ALLOWED_REL_PREFIX = "https://github.com/" + REPO + "/releases/";
   var CACHE_KEY = "llk2_ur_releases_cache_v1";
@@ -145,11 +146,7 @@
     var totalDl = 0;
     rawList.forEach(function (rel) {
       (rel.assets || []).forEach(function (a) {
-        var dlUrl = a.browser_download_url || a.downloadUrl || "";
-        var name = a.name || (dlUrl ? dlUrl.split("/").pop() : "");
-        if (classifyAsset(name) !== "sha256") {
-          totalDl += (a.download_count != null ? a.download_count : (a.downloadCount || 0));
-        }
+        totalDl += (a.download_count != null ? a.download_count : (a.downloadCount || 0));
       });
     });
 
@@ -209,6 +206,20 @@
       });
   }
 
+  function parseShieldsCount(raw) {
+    if (raw == null) return null;
+    var s = String(raw).trim().replace(/,/g, "");
+    var m = /^(\d+(?:\.\d+)?)\s*([kmbg])?$/i.exec(s);
+    if (!m) return null;
+    var num = parseFloat(m[1]);
+    if (!isFinite(num)) return null;
+    var unit = (m[2] || "").toLowerCase();
+    if (unit === "k") num *= 1e3;
+    else if (unit === "m") num *= 1e6;
+    else if (unit === "b" || unit === "g") num *= 1e9;
+    return Math.round(num);
+  }
+
   function fetchFromUngh() {
     return fetch(API_UNGH, { headers: { Accept: "application/json" } })
       .then(function (res) {
@@ -223,7 +234,59 @@
       });
   }
 
+  function fetchFromShields() {
+    return fetch(API_SHIELDS, { headers: { Accept: "application/json" } })
+      .then(function (res) {
+        if (!res.ok) throw new Error("shields HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (payload) {
+        var raw = payload && (payload.value != null ? payload.value : payload.message);
+        var count = parseShieldsCount(raw);
+        if (count == null) throw new Error("Unparseable shields count");
+        return count;
+      });
+  }
+
+  function fetchFromMirrors() {
+    var unghP = fetchFromUngh().catch(function () { return null; });
+    var shieldsP = fetchFromShields().catch(function () { return null; });
+    return Promise.all([unghP, shieldsP]).then(function (results) {
+      var unghState = results[0];
+      var shieldsCount = results[1];
+      if (unghState) {
+        if (shieldsCount != null && shieldsCount > unghState.totalDownloads) {
+          unghState.totalDownloads = shieldsCount;
+        }
+        return unghState;
+      }
+      if (shieldsCount != null) {
+        var base = JSON.parse(JSON.stringify(
+          (state && state.tag && compareTags(state.tag, FALLBACK_TAG) >= 0) ? state : fallbackState
+        ));
+        base.source = "live";
+        base.totalDownloads = Math.max(base.totalDownloads || 0, shieldsCount);
+        return base;
+      }
+      throw new Error("All release mirrors failed");
+    });
+  }
+
   function applyLive(next) {
+    if (state && state.source === "live" &&
+        typeof state.totalDownloads === "number" &&
+        next.totalDownloads < state.totalDownloads) {
+      next.totalDownloads = state.totalDownloads;
+    }
+    var minTagState = (state && state.tag && compareTags(state.tag, FALLBACK_TAG) >= 0)
+      ? state
+      : fallbackState;
+    if (compareTags(next.tag, minTagState.tag) < 0) {
+      next.tag = minTagState.tag;
+      next.date = minTagState.date;
+      next.htmlUrl = minTagState.htmlUrl;
+      next.assets = JSON.parse(JSON.stringify(minTagState.assets));
+    }
     state = next;
     safeWriteCache(next);
     notify();
@@ -233,8 +296,8 @@
     if (typeof fetch !== "function") return;
 
     var ghSkipped = Date.now() < getRateLimitUntil();
-    var primary = ghSkipped ? fetchFromUngh : fetchFromGitHub;
-    var secondary = ghSkipped ? fetchFromGitHub : fetchFromUngh;
+    var primary = ghSkipped ? fetchFromMirrors : fetchFromGitHub;
+    var secondary = ghSkipped ? fetchFromGitHub : fetchFromMirrors;
 
     primary()
       .then(applyLive)

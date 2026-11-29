@@ -391,6 +391,11 @@ window.LLK2_LOCALES["vi"] = {
     cols: ["Câu hỏi", "Giải đáp"],
     items: [
       {
+        id: "Q011",
+        q: "Có dự định port các phiên bản sau này như 2003, 2004 hay 2005 không?",
+        aHtml: "Không — hiện không có kế hoạch port các phiên bản sau này vì hai lý do chính:<ul class=\"cps-list\"><li><strong>Ít gắn bó hơn:</strong> Mình hầu như không chơi hay tiếp xúc nhiều với các bản 2003, 2004, 2005 so với <strong>KAWAI連連看2</strong>.</li><li><strong>Chữ được vẽ cứng vào hình ảnh tài nguyên:</strong> Tất cả các bản mới hơn đó đều nhúng trực tiếp chữ giao diện vào bên trong tệp ảnh. Nếu muốn Việt hóa hay làm mod thì buộc phải chỉnh sửa trực tiếp hình ảnh hoặc vẽ lớp phủ đè lên trên — theo quan điểm của mình thì cả hai cách đều không ổn.</li></ul>"
+      },
+      {
         id: "Q010",
         q: "Tại sao gói tải xuống không kèm sẵn hình ảnh, âm thanh và nhạc MIDI gốc?",
         aHtml: "Hình ảnh Pokémon, hình nền và các bản nhạc MIDI gốc vẫn thuộc bản quyền của bên thứ ba và tác giả gốc. Để dự án mã nguồn mở (<code>CC0-1.0</code>) tuân thủ pháp lý sạch sẽ, chúng tôi chỉ phân phối mã tự viết. Bạn chỉ cần chuẩn bị tệp miễn phí gốc <code>D4s.exe (v1.02)</code> hoặc <code>lianliankan2.ExE (v1.00-cn)</code> và kéo thả vào <code>llk2-launcher</code> → <strong>Tài nguyên &amp; Mod</strong> để trích xuất tại máy trong vài giây (xem <a href=\"#assets\">Tài nguyên</a>)."

@@ -391,6 +391,11 @@ window.LLK2_LOCALES["en"] = {
     cols: ["Question", "Answer"],
     items: [
       {
+        id: "Q011",
+        q: "Will you port later versions like KAWAI 2003, 2004, or 2005?",
+        aHtml: "No — there are no plans to port those later versions, for two main reasons:<ul class=\"cps-list\"><li><strong>Less personal familiarity:</strong> I didn't play or spend nearly as much time with those later editions compared to <strong>KAWAI連連看2</strong>.</li><li><strong>Text baked into image assets:</strong> All of those newer versions embed their UI text directly inside the graphics. Supporting localization or modding would require either manipulating the image files directly or drawing overlays on top of them — neither of which is a clean approach in my opinion.</li></ul>"
+      },
+      {
         id: "Q010",
         q: "Why aren't the original sprites, sound effects, and MIDI music included in the download?",
         aHtml: "The original Pokémon sprites, backgrounds, and MIDI tracks remain subject to third-party and original author copyrights. To keep this project strictly legal and clean (<code>CC0-1.0</code>), we distribute code and binaries only. Grab your own copy of the original freeware <code>D4s.exe (v1.02)</code> or <code>lianliankan2.ExE (v1.00-cn)</code> and drop it into <code>llk2-launcher</code> → <strong>Assets &amp; Mods</strong> to extract locally in seconds (see <a href=\"#assets\">Assets/Mods</a>)."
