@@ -35,6 +35,15 @@ window.LLK2_LOCALES["en"] = {
     heading: "Latest News",
     entries: [
       {
+        date: "2026/12/14",
+        highlight: "KAWAI連連看2 — Unofficial Remaster v1.2.1 Released! Accuracy Audit, Audio Resampling & UI Stability Fixes!",
+        bullets: [
+          "Resolved 9 accuracy and stability findings from the weekly audit against <code>D4s.exe (v1.02)</code>: snapshotted pre-flash time bonuses (preventing negative bonuses near 600 s), ignored cancel input during the 200 ms match flash, matched VB5 banker's rounding on the timer bar, and centered custom-sized mod backgrounds dynamically.",
+          "Upgraded audio playback across Desktop &amp; WebAssembly: added smooth resampling for non-44.1 kHz OST files (<code>.flac</code>/<code>.wav</code>/<code>.mp3</code>), safe <code>&gt;2</code>-channel stereo downmixing, and mid-song MIDI program/controller replay when hot-swapping <code>.sf2</code> SoundFonts on desktop.",
+          "Hardened UI &amp; save stability: fixed an out-of-bounds hint overlay crash and stale deadlock hints in <code>llk2-imgui</code>/WASM, fixed modal lockups when timeout occurs while dialogs are open in <code>llk2-bui</code>, and guarded <code>HighScoreTable</code> parsing against corrupt/malformed files. Grab the update on <a href=\"#downloads\">Downloads</a> or try it live in <a href=\"#play\">Play Now!</a>."
+        ]
+      },
+      {
         date: "2026/11/29",
         highlight: "KAWAI連連看2 — Unofficial Remaster v1.2.0 Released! Classic v1.02 Accuracy Audit & WAV OST Streaming!",
         bullets: [
@@ -121,6 +130,7 @@ window.LLK2_LOCALES["en"] = {
     ],
     changelogPrefix: "Latest Release ",
     changelogItems: [
+      "<strong>v1.2.1 (2026.12.14)</strong> Fixed late-stage pre-flash bonus &amp; cancel-during-flash edge cases, matched VB5 banker's rounding &amp; dynamic mod background centering, added non-44.1 kHz OST resampling &amp; desktop mid-song SoundFont hot-swap replay, fixed hint/modal/leaderboard stability across Qt/ImGui/BUI/WASM, and polished OST labels.",
       "<strong>v1.2.0 (2026.11.29)</strong> Added lossless .wav OST streaming, refined classic v1.02 rapid-click timer precision and monophonic WAV SFX cut-off, fixed Stage 7 label (Gather Left/Right), bound F2 in llk2-qt, and matched blank empty leaderboard rows.",
       "<strong>v1.1.0 (2026.11.27)</strong> Added full Keyboard and SDL3/SDL2 Gamepad support across all 3 frontends, smart empty-cell auto-skip cursor, toggleable rumble (ON by default), live Controller status in F12 Inspector, and fixed llk2-bui mouse-click keyboard focus.",
       "<strong>v1.0.0 (2026.11.26)</strong> Initial 4-target 64-bit cross-platform release with 100% v1.02 gameplay parity, Endless Mode, 1×–3× &amp; Free Resize scaling, Borderless Fullscreen, 3 audio backends, 4 languages, legacy d4s.hst compatibility, and llk2-launcher Mod Pack Studio."
@@ -326,6 +336,16 @@ window.LLK2_LOCALES["en"] = {
     tableBanner: "【 Release Lineage & Development History 】",
     cols: ["Version / Release", "Date", "Summary & Changelog"],
     rows: [
+      {
+        name: "llk2-ur v1.2.1<br>(Remaster)",
+        date: "Dec 2026",
+        desc: "Weekly v1.02 accuracy audit fixes, OST resampling, SoundFont hot-swap replay, and UI/save hardening across Desktop & WebAssembly.",
+        bullets: [
+          "Snapshotted pre-flash time bonus near 600 s, ignored cancel_selection() during active 200 ms flashes, matched VB5 banker's rounding on the timer bar, and dynamically centered custom-sized title/stage backgrounds.",
+          "Added 44.1 kHz resampling and >2-channel downmix for custom FLAC/WAV/MP3 OST streams, fixed mono >2048-frame clipping, and backported mid-song SoundFont MIDI state replay to desktop.",
+          "Bounds-checked ImGui/WASM hint overlay and cleared stale deadlock hints, drained queued timeout modals in llk2-bui / prevented modal stacking in llk2-imgui, and hardened HighScoreTable parsing & player name trimming."
+        ]
+      },
       {
         name: "llk2-ur v1.2.0<br>(Remastered)",
         date: "Nov 2026",

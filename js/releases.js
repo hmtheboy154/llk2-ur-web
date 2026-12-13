@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GitHub Releases Loader + Verified v1.2.0 Static Fallback
+   GitHub Releases Loader + Verified v1.2.1 Static Fallback
    ========================================================================== */
 
 (function () {
@@ -14,38 +14,38 @@
   var CACHE_KEY = "llk2_ur_releases_cache_v1";
   var RATELIMIT_KEY = "llk2_ur_gh_ratelimit_until";
 
-  var FALLBACK_TAG = "v1.2.0";
+  var FALLBACK_TAG = "v1.2.1";
   var FALLBACK_BASE = ALLOWED_DL_PREFIX + FALLBACK_TAG + "/";
 
   var fallbackState = {
     source: "fallback",
     tag: FALLBACK_TAG,
-    date: "2026/11/29",
+    date: "2026/12/14",
     htmlUrl: "https://github.com/" + REPO + "/releases/tag/" + FALLBACK_TAG,
     totalDownloads: 0,
     assets: {
       "linux-x86_64": {
-        name: "KAWAI-LLK2-Remastered-v1.2.0-x86_64.AppImage",
-        url: FALLBACK_BASE + "KAWAI-LLK2-Remastered-v1.2.0-x86_64.AppImage",
+        name: "KAWAI-LLK2-Remastered-v1.2.1-x86_64.AppImage",
+        url: FALLBACK_BASE + "KAWAI-LLK2-Remastered-v1.2.1-x86_64.AppImage",
         size: 58894840,
         downloads: 0
       },
       "linux-aarch64": {
-        name: "KAWAI-LLK2-Remastered-v1.2.0-aarch64.AppImage",
-        url: FALLBACK_BASE + "KAWAI-LLK2-Remastered-v1.2.0-aarch64.AppImage",
-        size: 58231304,
+        name: "KAWAI-LLK2-Remastered-v1.2.1-aarch64.AppImage",
+        url: FALLBACK_BASE + "KAWAI-LLK2-Remastered-v1.2.1-aarch64.AppImage",
+        size: 58247688,
         downloads: 0
       },
       "win-x64": {
-        name: "KAWAI-LLK2-Remastered-v1.2.0-windows-x64.zip",
-        url: FALLBACK_BASE + "KAWAI-LLK2-Remastered-v1.2.0-windows-x64.zip",
-        size: 77533071,
+        name: "KAWAI-LLK2-Remastered-v1.2.1-windows-x64.zip",
+        url: FALLBACK_BASE + "KAWAI-LLK2-Remastered-v1.2.1-windows-x64.zip",
+        size: 77527426,
         downloads: 0
       },
       "win-arm64": {
-        name: "KAWAI-LLK2-Remastered-v1.2.0-windows-arm64.zip",
-        url: FALLBACK_BASE + "KAWAI-LLK2-Remastered-v1.2.0-windows-arm64.zip",
-        size: 73552758,
+        name: "KAWAI-LLK2-Remastered-v1.2.1-windows-arm64.zip",
+        url: FALLBACK_BASE + "KAWAI-LLK2-Remastered-v1.2.1-windows-arm64.zip",
+        size: 73553554,
         downloads: 0
       },
       "sha256": {

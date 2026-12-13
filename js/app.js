@@ -110,8 +110,8 @@
       ledCounter.title = t.meta.counterTitle + ": " + value;
       if (metaCounterLabel) metaCounterLabel.textContent = t.meta.counterLabel;
     } else {
-      // Classic fallback matching version digits (v1.2.0 -> 001200)
-      var nums = String(rel.tag || "1.2.0").replace(/[^0-9]/g, "");
+      // Classic fallback matching version digits (v1.2.1 -> 001201)
+      var nums = String(rel.tag || "1.2.1").replace(/[^0-9]/g, "");
       value = parseInt((nums + "00").slice(0, 4), 10) || 1200;
       ledCounter.title = t.meta.counterFallbackTitle + " (" + rel.tag + ")";
       if (metaCounterLabel) metaCounterLabel.textContent = t.meta.counterFallbackLabel.replace("{tag}", rel.tag);

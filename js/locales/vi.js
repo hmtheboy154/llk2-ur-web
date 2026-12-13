@@ -35,6 +35,15 @@ window.LLK2_LOCALES["vi"] = {
     heading: "Tin tức mới nhất",
     entries: [
       {
+        date: "2026/12/14",
+        highlight: "Phát hành KAWAI連連看2 — Unofficial Remaster v1.2.1! Hiệu chỉnh chuẩn v1.02, Resampling OST & Tăng độ ổn định!",
+        bullets: [
+          "Khắc phục 9 điểm trong đợt kiểm tra định kỳ với <code>D4s.exe (v1.02)</code>: chốt thưởng thời gian trước hiệu ứng chớp 200 ms (không bao giờ bị âm điểm sát mốc 600 giây), bỏ qua lệnh hủy khi đang chớp nối, khớp làm tròn ngân hàng VB5 trên thanh giờ và tự căn giữa ảnh nền mod mọi kích thước.",
+          "Nâng cấp bộ phát âm thanh trên Desktop &amp; WebAssembly: hỗ trợ resampling mượt cho nhạc OST khác 44.1 kHz (<code>.flac</code>/<code>.wav</code>/<code>.mp3</code>), trộn âm an toàn cho tệp &gt;2 kênh, và phát lại trạng thái nhạc cụ MIDI khi đổi nóng SoundFont <code>.sf2</code> giữa bài trên bản máy tính.",
+          "Tăng độ bền giao diện &amp; lưu điểm: sửa lỗi tràn chỉ số khung gợi ý trên <code>llk2-imgui</code>/WASM và xóa gợi ý cũ khi hết nước, sửa lỗi kẹt hộp thoại hết giờ trên <code>llk2-bui</code>, cùng cơ chế đọc bảng điểm an toàn trước tệp lỗi. Tải ngay tại <a href=\"#downloads\">Tải xuống</a> hoặc chơi trực tiếp tại <a href=\"#play\">Chơi ngay!</a>."
+        ]
+      },
+      {
         date: "2026/11/29",
         highlight: "Phát hành KAWAI連連看2 — Unofficial Remaster v1.2.0! Tinh chỉnh chuẩn xác bản gốc v1.02 & Hỗ trợ OST WAV!",
         bullets: [
@@ -121,6 +130,7 @@ window.LLK2_LOCALES["vi"] = {
     ],
     changelogPrefix: "Phiên bản mới nhất ",
     changelogItems: [
+      "<strong>v1.2.1 (2026.12.14)</strong> Sửa thưởng thời gian sát giờ &amp; hủy chọn giữa hiệu ứng chớp 200 ms, khớp làm tròn VB5 &amp; căn giữa nền mod tự động, bổ sung resampling OST khác 44.1 kHz &amp; đổi nóng SoundFont giữa bài trên máy tính, sửa lỗi khung gợi ý/hộp thoại/bảng điểm trên Qt/ImGui/BUI/WASM.",
       "<strong>v1.2.0 (2026.11.29)</strong> Hỗ trợ phát nhạc OST .wav lossless, chuẩn hóa bộ đếm giờ khi nhấp nhanh &amp; ngắt hiệu ứng âm thanh đơn kênh chuẩn v1.02, sửa tên màn 7 (Gom trái/phải), thêm phím F2 trên llk2-qt và để trống dòng bảng điểm chưa có kỷ lục.",
       "<strong>v1.1.0 (2026.11.27)</strong> Bổ sung điều khiển Bàn phím &amp; Tay cầm SDL3/SDL2 trên cả 3 giao diện, con trỏ tự bỏ qua ô trống, rung phản hồi tùy chỉnh (bật mặc định), hiển thị tên tay cầm ở F12 và sửa lỗi tiêu điểm bàn phím trên llk2-bui.",
       "<strong>v1.0.0 (2026.11.26)</strong> Phát hành 4 gói 64-bit đa nền tảng đầu tiên: chuẩn 100% lối chơi v1.02, thêm Chế độ Vô tận, phóng to 1×–3× &amp; Toàn màn hình không viền, 3 bộ phát nhạc, 4 ngôn ngữ, tương thích d4s.hst và trình khởi chạy Xưởng Mod."
@@ -326,6 +336,16 @@ window.LLK2_LOCALES["vi"] = {
     tableBanner: "【 Dòng thời gian phát triển & Các cột mốc 】",
     cols: ["Phiên bản / Dự án", "Thời gian", "Tóm tắt & Thay đổi"],
     rows: [
+      {
+        name: "llk2-ur v1.2.1<br>(Remaster)",
+        date: "12/2026",
+        desc: "Khắc phục 9 mục kiểm tra định kỳ chuẩn v1.02, thêm resampling OST, đổi nóng SoundFont và tăng độ ổn định giao diện Desktop & WebAssembly.",
+        bullets: [
+          "Chốt thưởng thời gian trước chớp 200 ms sát mốc 600 giây, bỏ qua hủy chọn giữa hiệu ứng chớp, khớp làm tròn ngân hàng VB5 cho thanh giờ và căn giữa động ảnh tiêu đề/màn chơi mod.",
+          "Thêm resampling về 44.1 kHz và trộn âm >2 kênh cho nhạc nền OST FLAC/WAV/MP3, sửa cắt sớm mono >2048 khung hình, và đưa cơ chế phát lại trạng thái MIDI khi đổi SoundFont lên bản máy tính.",
+          "Kiểm tra biên khung gợi ý ImGui/WASM và xóa gợi ý cũ khi hết nước, xả hàng đợi hộp thoại hết giờ trên llk2-bui / tránh chồng hộp thoại trên llk2-imgui, và tăng độ an toàn đọc bảng điểm + cắt khoảng trắng tên người chơi."
+        ]
+      },
       {
         name: "llk2-ur v1.2.0<br>(Remastered)",
         date: "11/2026",

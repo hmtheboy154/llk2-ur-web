@@ -35,6 +35,15 @@ window.LLK2_LOCALES["zh-CN"] = {
     heading: "最新消息",
     entries: [
       {
+        date: "2026/12/14",
+        highlight: "KAWAI连连看2 — Unofficial Remaster v1.2.1 正式发布！精准度校准、OST 重采样与界面稳定性强化！",
+        bullets: [
+          "完成本周 9 项原版 <code>D4s.exe (v1.02)</code> 精准度与稳定性修复：锁定消除闪烁前的剩余时间加分（防止 600 秒压线出现负分）、修复 200 ms 消除闪烁时按取消键打断音效的问题、计时条改用 VB5 银行家舍入，并按实际尺寸动态居中自定义模组背景图。",
+          "升级桌面版与 WebAssembly 音频引擎：非 44.1 kHz 自定义 OST 音频（<code>.flac</code>/<code>.wav</code>/<code>.mp3</code>）可平滑重采样并支持多声道下混，桌面版亦补齐播放中途热切换 <code>.sf2</code> 音色库时的 MIDI 通道状态重播。",
+          "强化界面与存档容错：修复 <code>llk2-imgui</code>/WASM 提示框越界崩溃与死局残留提示、解决 <code>llk2-bui</code> 打开弹窗时超时冻结的问题，并加固高分榜异常文件解析防护。欢迎前往 <a href=\"#downloads\">文件下载</a> 更新或直接至 <a href=\"#play\">立即游玩！</a> 体验。"
+        ]
+      },
+      {
         date: "2026/11/29",
         highlight: "KAWAI连连看2 — Unofficial Remaster v1.2.0 正式发布！原版 v1.02 精准度深度校准与 WAV 原声带支持！",
         bullets: [
@@ -121,6 +130,7 @@ window.LLK2_LOCALES["zh-CN"] = {
     ],
     changelogPrefix: "最新版本 ",
     changelogItems: [
+      "<strong>v1.2.1 (2026.12.14)</strong> 修复压线过关时间加分与 200 ms 闪烁中取消的边界问题，校准 VB5 银行家舍入与自定义模组背景动态居中，新增非 44.1 kHz OST 重采样与桌面版音色库热切换状态重播，强化三大前端与 WASM 提示/弹窗/高分榜稳定性。",
       "<strong>v1.2.0 (2026.11.29)</strong> 新增无损 .wav OST 原声带流式播放，校准原版 v1.02 快速连点计时精度与单声道 WAV 音效打断行为，修正第 7 关“左右集中”说明、补齐 llk2-qt 的 F2 快捷键并统一空白高分榜显示。",
       "<strong>v1.1.0 (2026.11.27)</strong> 全前端新增键盘与 SDL3/SDL2 游戏手柄支持、智能空格跳过光标、可切换触觉震动（默认开启）、F12 监视器手柄显示，并修复 llk2-bui 鼠标点击后键盘焦点丢失问题。",
       "<strong>v1.0.0 (2026.11.26)</strong> 首个 4 平台 64 位跨平台发行版：完整还原原版 v1.02 玩法与移动逻辑、新增无尽模式、1×～3×/自由缩放与无边框全屏、三大音乐后端、四国语言、传统 d4s.hst 排行榜兼容与 llk2-launcher 模组工作室。"
@@ -326,6 +336,16 @@ window.LLK2_LOCALES["zh-CN"] = {
     tableBanner: "【 历年版本演进与开发记录 】",
     cols: ["版本 / 作品", "时间", "概述及更新说明"],
     rows: [
+      {
+        name: "llk2-ur v1.2.1<br>（Remaster）",
+        date: "2026年12月",
+        desc: "本周 v1.02 精准度审计 9 项修复、OST 重采样、桌面版音色库热切换与跨前端稳定性强化。",
+        bullets: [
+          "锁定 200 ms 连线闪烁前的时间加分并禁止闪烁中取消误断音效，计时条按 VB5 CLng 采用银行家舍入并支持自定义尺寸标题/关卡背景动态居中。",
+          "为 FLAC/WAV/MP3 原声带新增非 44.1 kHz 平滑重采样、多声道下混与单声道大缓冲修复，并向桌面版回补热切换 SoundFont 时的 MIDI 乐器状态重播。",
+          "修复 ImGui/WASM 提示框越界与死局残留提示、解决 llk2-bui 弹窗超时冻结与 ImGui 弹窗堆叠，并加固高分榜异常解析与空白昵称修剪。"
+        ]
+      },
       {
         name: "llk2-ur v1.2.0<br>（Remastered）",
         date: "2026年11月",
